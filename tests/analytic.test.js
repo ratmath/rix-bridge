@@ -1,23 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { Context, PluginCatalog, createDefaultRegistry, createDefaultSystemContext, formatValue, parseAndEvaluate } from "@ratmath/rix";
-import { registerRatmathBridge } from "../index.js";
-
-function runtime() {
-    const catalog = registerRatmathBridge(new PluginCatalog());
-    return {
-        context: new Context(),
-        registry: createDefaultRegistry(),
-        systemContext: createDefaultSystemContext({ pluginCatalog: catalog }),
-    };
-}
-
-const LOAD = '.Plugin.Load("ratmath-analytic");';
-
-function session() {
-    const options = runtime();
-    parseAndEvaluate(LOAD, options);
-    return (code) => formatValue(parseAndEvaluate(code, options));
-}
+import { session } from "./session.js";
 
 describe("ratmath-analytic bridge", () => {
     test("formulas give exact or certified values", () => {

@@ -1,7 +1,7 @@
 {
   "name": "@ratmath/rix-bridge",
   "version": "0.1.0",
-  "description": "Host plugins that let RiX programs use the ratmath JavaScript libraries (starting with @ratmath/analytic)",
+  "description": "Host plugins that let RiX programs use the ratmath JavaScript libraries: analytic, linalg, algebraic and graphics",
   "type": "module",
   "main": "index.js",
   "exports": {
@@ -9,13 +9,21 @@
     "./plugins/*": "./plugins/*",
     "./package.json": "./package.json"
   },
-  "files": ["index.js", "src/", "plugins/", "README.md"],
+  "files": [
+    "index.js",
+    "src/",
+    "plugins/",
+    "README.md"
+  ],
   "scripts": {
     "test": "bun test tests/"
   },
   "dependencies": {
     "@ratmath/core": "^0.9.0",
-    "@ratmath/analytic": "github:ratmath/analytic"
+    "@ratmath/analytic": "github:ratmath/analytic",
+    "@ratmath/linalg": "github:ratmath/linalg",
+    "@ratmath/algebraic": "github:ratmath/algebraic",
+    "@ratmath/graphics": "github:ratmath/graphics"
   },
   "peerDependencies": {
     "@ratmath/rix": ">=0.1.0"
