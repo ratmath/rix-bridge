@@ -13,7 +13,8 @@
     "index.js",
     "src/",
     "plugins/",
-    "README.md"
+    "README.md",
+    "LICENSE"
   ],
   "scripts": {
     "test": "bun test tests/"
