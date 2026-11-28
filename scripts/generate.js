@@ -109,7 +109,8 @@ function manifestFor(entry) {
         // Browser and built-in objects (canvas contexts, DOM nodes) pass through untouched.
         const declaration = type.symbol?.declarations?.[0];
         if (declaration && program.isSourceFileDefaultLibrary(declaration.getSourceFile())) return { x: 1 };
-        const named = symbolName && symbolName !== "__type" && symbolName !== "__object";
+        // A re-exported module (discrete.logic) is named by its file path, which differs between machines.
+        const named = symbolName && symbolName !== "__type" && symbolName !== "__object" && !symbolName.startsWith('"');
         const isClass = type.symbol && (type.symbol.flags & ts.SymbolFlags.Class);
         if (named && (isClass || hasMethods(type))) {
             if (!seenTypes.has(symbolName)) { seenTypes.add(symbolName); pendingTypes.push([symbolName, type]); }
