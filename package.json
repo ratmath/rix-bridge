@@ -1,36 +1,63 @@
 {
   "name": "@ratmath/rix-bridge",
-  "version": "0.1.0",
-  "description": "Host plugins that let RiX programs use the ratmath JavaScript libraries: analytic, linalg, algebraic and graphics",
+  "version": "0.2.0",
+  "description": "Host plugins that let RiX programs use the whole RatMath Shelf: the fourteen ratmath JavaScript libraries",
   "type": "module",
   "main": "index.js",
   "exports": {
     ".": "./index.js",
+    "./browser": "./browser.js",
     "./plugins/*": "./plugins/*",
     "./package.json": "./package.json"
   },
   "files": [
     "index.js",
+    "browser.js",
     "src/",
     "plugins/",
     "README.md",
     "LICENSE"
   ],
   "scripts": {
-    "test": "bun test tests/"
+    "test": "bun test tests/",
+    "generate": "bun scripts/generate.js"
   },
   "dependencies": {
-    "@ratmath/core": "^0.9.0",
-    "@ratmath/analytic": "github:ratmath/analytic",
-    "@ratmath/linalg": "github:ratmath/linalg",
-    "@ratmath/algebraic": "github:ratmath/algebraic",
-    "@ratmath/graphics": "github:ratmath/graphics"
+    "@ratmath/core": "^0.12.0",
+    "ratmath": "github:ratmath/shelf#c52ae73a56",
+    "@ratmath/complex": ">=0.3.0"
   },
   "peerDependencies": {
     "@ratmath/rix": ">=0.1.0"
   },
   "devDependencies": {
-    "@ratmath/rix": "github:ratmath/rix"
+    "@ratmath/rix": "github:ratmath/rix#d630803844",
+    "typescript": "5.9"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "overrides": {
+    "@ratmath/core": "^0.12.0",
+    "@ratmath/algebraic": "github:ratmath/algebraic#04a08983c4",
+    "@ratmath/analytic": "github:ratmath/analytic#08d78e76c6",
+    "@ratmath/linalg": "github:ratmath/linalg#77cf8421ed",
+    "@ratmath/graphics": "github:ratmath/graphics#17713ff778",
+    "@ratmath/structures": "github:ratmath/structures#0eabfd21b8",
+    "@ratmath/symbolic": "github:ratmath/symbolic#decb4bfe64",
+    "@ratmath/complex": "github:ratmath/complex#180da31203",
+    "@ratmath/discrete": "github:ratmath/discrete#94d099ae65",
+    "@ratmath/stats": "github:ratmath/stats#8f9d83c745",
+    "@ratmath/numtheory": "github:ratmath/numtheory#e340cee37f",
+    "@ratmath/logic": "github:ratmath/logic#29a99e9818",
+    "@ratmath/chaos": "github:ratmath/chaos#a0dd13b9d0",
+    "@ratmath/geo": "github:ratmath/geo#f147654b26",
+    "@ratmath/finance": "github:ratmath/finance#4d9d4e857d"
+  },
+  "engines": {
+    "bun": ">=1.4.2",
+    "node": ">=22"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ratmath/rix-bridge.git"
+  }
 }

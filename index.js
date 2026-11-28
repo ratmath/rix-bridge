@@ -1,51 +1,44 @@
 /**
- * @ratmath/rix-bridge: host plugins that let RiX programs use the ratmath
- * JavaScript libraries. RiX itself depends only on @ratmath/core; a host that
- * wants the libraries registers these plugins with its plugin catalog.
+ * @ratmath/rix-bridge: the host plugin that lets RiX programs use the ratmath
+ * JavaScript libraries, the RatMath Shelf. RiX itself depends only on
+ * @ratmath/core; a host that wants the libraries registers this plugin with
+ * its plugin catalog.
  *
- *   rix --ratmath program.rix                 // the CLI registers and loads them all
+ *   rix --ratmath program.rix                 // the CLI registers and loads it
  *
  *   import { registerRatmathBridge } from "@ratmath/rix-bridge";
- *   registerRatmathBridge(catalog);           // then .Plugin.Load("ratmath-analytic"), ...
+ *   registerRatmathBridge(catalog);           // then .Plugin.Load("ratmath-shelf")
+ *
+ * Loading the plugin loads no library: `.shelf.linalg.Det(A)` loads linalg the
+ * first time it runs. A browser host uses "@ratmath/rix-bridge/browser".
  */
 
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { readPluginHeader } from "@ratmath/rix";
-import { install as installAnalytic } from "./plugins/analytic/analytic.plugin.rix.js";
-import { install as installLinalg } from "./plugins/linalg/linalg.plugin.rix.js";
-import { install as installAlgebraic } from "./plugins/algebraic/algebraic.plugin.rix.js";
-import { install as installGraphics } from "./plugins/graphics/graphics.plugin.rix.js";
+import { install, metadata } from "./plugins/shelf/shelf.plugin.rix.js";
 
 export { toRix, fromRix } from "./src/convert.js";
+export { LibraryBridge, buildLibrary, hostOf } from "./src/library.js";
+export { preloadShelf, shelfLibrariesIn, loadedShelfLibraries } from "./src/shelf.js";
+export { LIBRARIES } from "./src/libraries.js";
+export { install, metadata };
 
-const here = (relative) => fileURLToPath(new URL(relative, import.meta.url));
+const file = fileURLToPath(new URL("./plugins/shelf/shelf.plugin.rix.js", import.meta.url));
 
-/** Every bridge plugin: its source file and its installer. */
-export const bridgePlugins = Object.freeze([
-    { file: here("./plugins/analytic/analytic.plugin.rix.js"), install: installAnalytic },
-    { file: here("./plugins/linalg/linalg.plugin.rix.js"), install: installLinalg },
-    { file: here("./plugins/algebraic/algebraic.plugin.rix.js"), install: installAlgebraic },
-    { file: here("./plugins/graphics/graphics.plugin.rix.js"), install: installGraphics },
-]);
+/** The bridge plugin: its source file and its installer. */
+export const bridgePlugins = Object.freeze([Object.freeze({ id: metadata.id, file, install })]);
 
 /**
- * Add the bridge plugins to a RiX PluginCatalog and approve their installers.
- * Returns the plugin ids, so a host can load them all.
+ * Add the bridge plugin to a RiX PluginCatalog and approve its installer.
+ * Returns the plugin ids, so a host can load them.
  */
 export function registerRatmathBridge(catalog) {
-    const ids = [];
-    for (const plugin of bridgePlugins) {
-        const source = readFileSync(plugin.file, "utf8");
-        const header = readPluginHeader(source, plugin.file);
-        // A host that scanned this package's folder already knows the plugin.
-        const known = catalog.list().some((entry) => entry.id === header.id);
-        if (!known) catalog.addMetadata(header, { sourcePath: plugin.file, source, kind: "host" });
-        catalog.registerInstaller(header.id, plugin.install);
-        ids.push(header.id);
-    }
-    return ids;
+    // A host that scanned this package's folder already knows the plugin.
+    const known = catalog.list().some((entry) => entry.id === metadata.id);
+    if (!known) catalog.addMetadata(metadata, { sourcePath: file, source: readFileSync(file, "utf8"), kind: "host" });
+    catalog.registerInstaller(metadata.id, install);
+    return [metadata.id];
 }
 
-/** The hook `rix --ratmath` calls: register every plugin and name the ones to load. */
+/** The hook `rix --ratmath` calls: register the plugin and name it for loading. */
 export const registerRixPlugins = registerRatmathBridge;

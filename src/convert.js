@@ -9,6 +9,7 @@
  */
 
 import { Integer, Rational, RationalInterval } from "@ratmath/core";
+import { exactDouble, floatNumber, floatValue } from "./support.js";
 
 const isBig = (v) => typeof v === "bigint";
 const ratLike = (v) => v && typeof v === "object" && isBig(v.numerator) && isBig(v.denominator);
@@ -17,7 +18,8 @@ const intervalLike = (v) => v && typeof v === "object" && "low" in v && "high" i
 
 export const rixString = (value) => ({ type: "string", value: String(value) });
 export const rixSequence = (values) => ({ type: "sequence", values });
-export const rixMap = (entries) => ({ type: "map", entries: new Map(entries.map(([k, v]) => [String(k).toLowerCase(), v])) });
+// Keys keep the library's own spelling (camelCase), as records from the generic bridge do.
+export const rixMap = (entries) => ({ type: "map", entries: new Map(entries.map(([k, v]) => [String(k), v])) });
 
 /** An exact number in this package's Core: Integer for whole numbers. */
 export function exact(value) {
@@ -38,7 +40,7 @@ export function toRix(value) {
     if (typeof value === "string") return rixString(value);
     const number = exact(value);
     if (number) return number;
-    if (typeof value === "number") return rixString(value);
+    if (typeof value === "number") return floatValue(value);
     if (intervalLike(value)) {
         const low = exact(value.low);
         const high = exact(value.high);
@@ -57,7 +59,9 @@ export function toRix(value) {
 export function fromRix(value) {
     if (value === null || value === undefined) return null;
     if (value?.type === "string") return value.value;
-    const number = exact(value);
+    // A RiX float is passed as the exact value of its double.
+    const double = floatNumber(value);
+    const number = double !== undefined ? exactDouble(double) : exact(value);
     if (number) return number instanceof Integer ? new Rational(number.value, 1n) : number;
     if (intervalLike(value)) return { low: fromRix(value.low), high: fromRix(value.high) };
     if (value?.type === "map" && value.entries instanceof Map) {

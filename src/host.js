@@ -1,10 +1,8 @@
 /**
- * Shared pieces for the bridge's host plugins: a RiX host collection built
- * from a table of helpers, option maps, and a value tag that RiX prints with
- * .Type.
+ * Shared pieces for the hand-tuned calls: option maps, a value tag that RiX
+ * prints with .Type, and a way to carry a library object on a RiX value.
  */
 
-import { Integer } from "@ratmath/core";
 import { fromRix, rixString } from "./convert.js";
 
 /** A RiX map {= digits=10 } as a library's camelCase options, whole numbers as JS numbers. */
@@ -17,35 +15,6 @@ export function options(value, names = []) {
         out[name] = v && typeof v === "object" && "numerator" in v && v.denominator === 1n ? Number(v.numerator) : v;
     }
     return out;
-}
-
-/** The host collection RiX calls as .mount.Name(...): a map whose extension holds the methods. */
-export function hostCollection(helpers) {
-    const entries = new Map();
-    const extension = new Map([["immutable", new Integer(1n)]]);
-    for (const [name, helper] of helpers) {
-        entries.set(name, helper);
-        extension.set(name.toUpperCase(), {
-            type: "method_builtin",
-            name,
-            impl: (args) => helper(args.slice(1)),
-        });
-    }
-    return { type: "map", entries, _ext: extension };
-}
-
-/** An installer that mounts a helper table under the plugin's mount. */
-export function collectionInstaller(helpers, { setup } = {}) {
-    return function install({ systemContext, registry, metadata = {}, options: pluginOptions = {} }) {
-        setup?.({ systemContext, registry });
-        const collection = hostCollection(helpers);
-        systemContext.registerHostValue(pluginOptions.as || metadata.mount, collection, {
-            doc: metadata.description || "",
-            groups: metadata.groups || [],
-            pluginId: metadata.id,
-        });
-        return collection;
-    };
 }
 
 /** Tag a RiX value with a type name, as RiX's own records do. */

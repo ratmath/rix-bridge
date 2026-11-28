@@ -9,15 +9,39 @@
  *
  * `poly` is the minimal polynomial, constant term first. The record also
  * carries the library's own number (not printed), so it can be passed back
- * to .algebraic and .matrix helpers and stay exact.
+ * to .shelf.algebraic and .shelf.linalg helpers and stay exact.
  */
 
-import * as A from "@ratmath/algebraic";
+import * as A from "ratmath/algebraic";
 import { exact, fromRix, toRix } from "./convert.js";
+import { Rational } from "@ratmath/core";
 import { carry, tagged } from "./host.js";
+import { LibraryBridge } from "./library.js";
+import { support } from "./support.js";
+import { addRealMethods } from "./reals.js";
+import manifest from "./manifest/algebraic.json" with { type: "json" };
 
 const KEY = "__ratmathAlgebraic";
 const ENCLOSURE_BITS = 24;
+
+// Algebraic numbers come out of several libraries. Wherever one appears, its record gets the
+// number's own methods (ToString, Conjugates, ...) and carries the number, so it survives
+// assignment and stays exact. A real one also answers RiX's refinement protocol, so RiX's own
+// real types (.oracle.From, .numerics, ...) accept it.
+const methods = new LibraryBridge({ name: "algebraic", library: {}, manifest });
+function decorate(record, number) {
+    const [typeName, info] = methods.typeInfo(number);
+    for (const [key, method] of methods.inherited(number, typeName, info)) if (!record._ext.has(key)) record._ext.set(key, method);
+    record._ext.set("__host", { type: "host_object", object: number });
+    record._ext.set("HELP", { type: "method_builtin", name: "Help", impl: (args) => methods.memberHelp(typeName, info, record._ext, args[1]) });
+    if (A.isReal(number)) {
+        addRealMethods(record._ext, {
+            backend: "ratmath-algebraic",
+            representation: "minimalPolynomialWithIsolatingInterval",
+            enclose: (bits) => number.interval(bits + 1).map((q) => new Rational(q.numerator ?? q[0], q.denominator ?? q[1])),
+        });
+    }
+}
 
 const pairOf = (q) => [q.numerator, q.denominator];
 
@@ -37,7 +61,9 @@ export function algebraicToRix(a) {
     }
     const value = toRix(fields);
     carry(value, KEY, a);
-    return tagged(value, "AlgebraicNumber");
+    tagged(value, "AlgebraicNumber");
+    decorate(value, a);
+    return value;
 }
 
 /** A RiX value as a library algebraic number: a carried one, or an exact rational. */
@@ -48,7 +74,7 @@ export function algebraicFromRix(value, who) {
     if (value?.type === "map" && value.entries.has("poly")) return fromRecord(value, who);
     const q = fromRix(value);
     if (q && typeof q === "object" && typeof q.numerator === "bigint") return A.fromRational(pairOf(q));
-    throw new Error(`${who} expects an exact number or an algebraic number from .algebraic or .matrix`);
+    throw new Error(`${who} expects an exact number or an algebraic number from .shelf.algebraic or .shelf.linalg`);
 }
 
 /** A RiX sequence of exact rationals as polynomial coefficients, constant term first. */
@@ -84,3 +110,9 @@ function fromRecord(value, who) {
 // Compared through numerator and denominator, so two Core copies still agree.
 const less = (a, b) => a.numerator * b.denominator < b.numerator * a.denominator;
 const overlaps = ([lo, hi], box) => !less(hi, box.low) && !less(box.high, lo);
+
+support.algebraic = {
+    is: (value) => value instanceof A.AlgebraicReal || value instanceof A.ComplexAlgebraic,
+    toRix: algebraicToRix,
+    fromRix: algebraicFromRix,
+};
