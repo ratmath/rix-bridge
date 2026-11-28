@@ -10,7 +10,7 @@
         "ratmath": "github:ratmath/shelf#c52ae73a56",
       },
       "devDependencies": {
-        "@ratmath/rix": "github:ratmath/rix#ee8cc41e5d",
+        "@ratmath/rix": "github:ratmath/rix#d630803844",
         "typescript": "5.9",
       },
       "peerDependencies": {
@@ -76,7 +76,7 @@
 
     "@ratmath/numtheory": ["@ratmath/numtheory@github:ratmath/numtheory#e340cee", { "dependencies": { "@ratmath/algebraic": "^0.1.0" }, "peerDependencies": { "@ratmath/core": ">=0.12.0" } }, "ratmath-numtheory-e340cee", "sha512-pA0D0zPfCpGfGfuFVgU88Jkyu6fOlGvPTMwn1e5zkfFQVWU7K/dD75OurBPbUdmzxIjf2GAHYU+Uz7xBmXWztg=="],
 
-    "@ratmath/rix": ["@ratmath/rix@github:ratmath/rix#ee8cc41", { "dependencies": { "@codemirror/language": "^6.12.4", "@lezer/common": "^1.5.2", "@lezer/highlight": "^1.2.3", "@lezer/lr": "^1.4.10", "@ratmath/core": "^0.12.0" }, "bin": { "rix": "./bin/rix.js", "rix-to-ir": "./bin/rix-to-ir.js", "rix-language-server": "./bin/rix-language-server.js", "rix-worker": "./bin/rix-worker.js" } }, "ratmath-rix-ee8cc41", "sha512-gdHb2YmAjlyfQ6cmhJft55ZKr7kj/HBBGxqRekicmEg1w+u/Tk1nlZekq04JwYjnJTKvc0g1jl4Km+DzE26SBQ=="],
+    "@ratmath/rix": ["@ratmath/rix@github:ratmath/rix#d630803", { "dependencies": { "@codemirror/language": "^6.12.4", "@lezer/common": "^1.5.2", "@lezer/highlight": "^1.2.3", "@lezer/lr": "^1.4.10", "@ratmath/core": "^0.12.0" }, "bin": { "rix": "./bin/rix.js", "rix-to-ir": "./bin/rix-to-ir.js", "rix-language-server": "./bin/rix-language-server.js", "rix-worker": "./bin/rix-worker.js" } }, "ratmath-rix-d630803", "sha512-JAcqCl4mzi88ouKsiR7SaZYvr6OwrX/sCstxfla78lAC/KRj0/BTGpk91+23S2nxxFFfzwjNJRgRaakE63fAGw=="],
 
     "@ratmath/stats": ["@ratmath/stats@github:ratmath/stats#8f9d83c", { "dependencies": { "@ratmath/analytic": "^0.1.0", "@ratmath/discrete": "^0.3.0" }, "peerDependencies": { "@ratmath/core": ">=0.12.0" } }, "ratmath-stats-8f9d83c", "sha512-MlVQsO3cNbyZ0p6omXF5QobS85ovRiEOk44LaMpX/nQ3z/KzLs1rWNFqEYbz8H3V3LeoI/xCDISK9ikeEFIrAg=="],
 
