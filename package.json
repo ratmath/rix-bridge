@@ -6,11 +6,13 @@
   "main": "index.js",
   "exports": {
     ".": "./index.js",
+    "./browser": "./browser.js",
     "./plugins/*": "./plugins/*",
     "./package.json": "./package.json"
   },
   "files": [
     "index.js",
+    "browser.js",
     "src/",
     "plugins/",
     "README.md",
@@ -29,7 +31,7 @@
     "@ratmath/rix": ">=0.1.0"
   },
   "devDependencies": {
-    "@ratmath/rix": "github:ratmath/rix#cb9c127ff6",
+    "@ratmath/rix": "github:ratmath/rix#ee8cc41e5d",
     "typescript": "5.9"
   },
   "license": "MIT",

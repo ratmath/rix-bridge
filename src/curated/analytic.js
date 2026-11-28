@@ -16,21 +16,21 @@ function options(value) {
     return out;
 }
 
-/** The JS analytic function behind a handle made by .analytic.Fn. */
+/** The JS analytic function behind a handle made by .shelf.analytic.Fn. */
 function handleOf(value, who) {
     const f = value?.__ratmathAnalytic;
-    if (!f) throw new Error(`${who} expects a function made with .analytic.Fn`);
+    if (!f) throw new Error(`${who} expects a function made with .shelf.analytic.Fn`);
     return f;
 }
 
 /** A RiX piecewise literal as analytic piecewise pieces. */
 function piecesFromRix(value) {
     const spec = value.__piecewise;
-    if (spec.variables.length !== 1) throw new Error(".analytic.Fn takes one-variable piecewise functions");
-    if (spec.derivativeOf) throw new Error(".analytic.Fn takes the piecewise literal itself; use .analytic.Derivative on the result");
+    if (spec.variables.length !== 1) throw new Error(".shelf.analytic.Fn takes one-variable piecewise functions");
+    if (spec.derivativeOf) throw new Error(".shelf.analytic.Fn takes the piecewise literal itself; use .shelf.analytic.Derivative on the result");
     for (const info of spec.integers.values()) {
         if (info.typeText || info.neighbor) {
-            throw new Error(`.analytic.Fn: analytic solves one untyped integer per region; ${info.name}${info.typeText}${info.neighbor ? ` ${info.neighbor.relation} ${info.neighbor.of}` : ""} has no translation`);
+            throw new Error(`.shelf.analytic.Fn: analytic solves one untyped integer per region; ${info.name}${info.typeText}${info.neighbor ? ` ${info.neighbor.relation} ${info.neighbor.of}` : ""} has no translation`);
         }
     }
     return {
@@ -56,7 +56,7 @@ function makeHandle(f) {
     return value;
 }
 
-/** .analytic.Fn("sin(x)/x"), .analytic.Fn("a x^2", {= a=1/2 }), or .analytic.Fn(PiecewiseFromRiX) */
+/** .shelf.analytic.Fn("sin(x)/x"), .shelf.analytic.Fn("a x^2", {= a=1/2 }), or .shelf.analytic.Fn(PiecewiseFromRiX) */
 function construct(args) {
     const [source, extra] = args;
     if (source?.__ratmathAnalytic) return source;
@@ -73,7 +73,7 @@ function construct(args) {
         const { variable, pieces } = piecesFromRix(source);
         return makeHandle(new PiecewiseFunction(pieces, { ...opts, variable }));
     }
-    if (source?.type !== "string") throw new Error(".analytic.Fn expects formula text such as \"sin(x)/x\" or a piecewise function");
+    if (source?.type !== "string") throw new Error(".shelf.analytic.Fn expects formula text such as \"sin(x)/x\" or a piecewise function");
     return makeHandle(analyticFn(source.value, opts));
 }
 
@@ -89,31 +89,31 @@ const zeroRecord = (z) => toRix({
 
 export const HELPERS = new Map([
     ["Fn", construct],
-    ["Value", ([f, x, o]) => exactOf(handleOf(f, ".analytic.Value").value(fromRix(x), options(o)))],
-    ["Range", ([f, i, o]) => exactOf(handleOf(f, ".analytic.Range").range(intervalArg(i, ".analytic.Range"), options(o)))],
-    ["Integral", ([f, a, b, o]) => exactOf(handleOf(f, ".analytic.Integral").integral(fromRix(a), fromRix(b), options(o)))],
-    ["Derivative", ([f]) => makeHandle(handleOf(f, ".analytic.Derivative").derivative())],
+    ["Value", ([f, x, o]) => exactOf(handleOf(f, ".shelf.analytic.Value").value(fromRix(x), options(o)))],
+    ["Range", ([f, i, o]) => exactOf(handleOf(f, ".shelf.analytic.Range").range(intervalArg(i, ".shelf.analytic.Range"), options(o)))],
+    ["Integral", ([f, a, b, o]) => exactOf(handleOf(f, ".shelf.analytic.Integral").integral(fromRix(a), fromRix(b), options(o)))],
+    ["Derivative", ([f]) => makeHandle(handleOf(f, ".shelf.analytic.Derivative").derivative())],
     ["Zeros", ([f, i, o]) => {
-        const g = handleOf(f, ".analytic.Zeros");
-        const { low, high } = intervalArg(i, ".analytic.Zeros");
+        const g = handleOf(f, ".shelf.analytic.Zeros");
+        const { low, high } = intervalArg(i, ".shelf.analytic.Zeros");
         const found = (g instanceof PiecewiseFunction ? g.zeros([low, high], options(o)) : zeros(g, [low, high], options(o))).exact();
         return { type: "sequence", values: found.map(zeroRecord) };
     }],
     ["Extrema", ([f, i, o]) => {
-        const g = handleOf(f, ".analytic.Extrema");
-        const { low, high } = intervalArg(i, ".analytic.Extrema");
+        const g = handleOf(f, ".shelf.analytic.Extrema");
+        const { low, high } = intervalArg(i, ".shelf.analytic.Extrema");
         return { type: "sequence", values: extrema(g, [low, high], options(o)).exact().map(zeroRecord) };
     }],
     ["Breaks", ([f, i, o]) => {
-        const g = handleOf(f, ".analytic.Breaks");
-        if (!(g instanceof PiecewiseFunction)) throw new Error(".analytic.Breaks expects a piecewise function");
-        const found = g.breaks(intervalArg(i, ".analytic.Breaks"), options(o)).exact();
+        const g = handleOf(f, ".shelf.analytic.Breaks");
+        if (!(g instanceof PiecewiseFunction)) throw new Error(".shelf.analytic.Breaks expects a piecewise function");
+        const found = g.breaks(intervalArg(i, ".shelf.analytic.Breaks"), options(o)).exact();
         return toRix(found.map((b) => ({ at: b.at, kind: b.kind, value: b.value, left: b.left, right: b.right })));
     }],
-    ["Formula", ([f]) => rixString(String(handleOf(f, ".analytic.Formula")))],
+    ["Formula", ([f]) => rixString(String(handleOf(f, ".shelf.analytic.Formula")))],
 ]);
 
-/** Registers the evaluator hook that makes an .analytic.Fn handle callable as F(x). */
+/** Registers the evaluator hook that makes an .shelf.analytic.Fn handle callable as F(x). */
 export function setup({ registry }) {
     registry.register(EVAL, (args, context, evaluate) => {
         const f = args[0];

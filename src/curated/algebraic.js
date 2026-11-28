@@ -1,5 +1,5 @@
 import * as A from "ratmath/algebraic";
-// Continued fractions moved to numtheory; .algebraic keeps answering to the old names.
+// Continued fractions moved to numtheory; .shelf.algebraic keeps answering to the old names.
 import { continuedFraction, convergents, fromContinuedFraction } from "ratmath/numtheory";
 import { exact, fromRix, rixString, toRix } from "../convert.js";
 import { algebraicFromRix, algebraicToRix, coefficientsFromRix } from "../algebraic-value.js";
@@ -25,26 +25,26 @@ const rootRecords = (found) => ({
 const toRixRecord = (fields) => ({ type: "map", entries: new Map(Object.entries(fields).map(([k, v]) => [k, typeof v === "number" ? exact(v) : v])) });
 
 export const HELPERS = new Map([
-    ["Sqrt", ([x]) => algebraicToRix(A.sqrt(num(x, ".algebraic.Sqrt")))],
-    ["Root", ([x, n]) => algebraicToRix(A.nthRoot(num(x, ".algebraic.Root"), Number(whole(n, ".algebraic.Root"))))],
-    ["Add", binary(A.add, ".algebraic.Add")],
-    ["Sub", binary(A.sub, ".algebraic.Sub")],
-    ["Mul", binary(A.mul, ".algebraic.Mul")],
-    ["Div", binary(A.div, ".algebraic.Div")],
-    ["Pow", ([x, k]) => algebraicToRix(A.pow(num(x, ".algebraic.Pow"), Number(whole(k, ".algebraic.Pow"))))],
-    ["Compare", ([a, b]) => exact(A.compare(num(a, ".algebraic.Compare"), num(b, ".algebraic.Compare")))],
-    ["Format", ([x]) => rixString(A.format(num(x, ".algebraic.Format")))],
-    ["Roots", ([p, o]) => rootRecords(A.roots(coefficientsFromRix(p, ".algebraic.Roots"), { complex: Boolean(options(o).complex) }))],
+    ["Sqrt", ([x]) => algebraicToRix(A.sqrt(num(x, ".shelf.algebraic.Sqrt")))],
+    ["Root", ([x, n]) => algebraicToRix(A.nthRoot(num(x, ".shelf.algebraic.Root"), Number(whole(n, ".shelf.algebraic.Root"))))],
+    ["Add", binary(A.add, ".shelf.algebraic.Add")],
+    ["Sub", binary(A.sub, ".shelf.algebraic.Sub")],
+    ["Mul", binary(A.mul, ".shelf.algebraic.Mul")],
+    ["Div", binary(A.div, ".shelf.algebraic.Div")],
+    ["Pow", ([x, k]) => algebraicToRix(A.pow(num(x, ".shelf.algebraic.Pow"), Number(whole(k, ".shelf.algebraic.Pow"))))],
+    ["Compare", ([a, b]) => exact(A.compare(num(a, ".shelf.algebraic.Compare"), num(b, ".shelf.algebraic.Compare")))],
+    ["Format", ([x]) => rixString(A.format(num(x, ".shelf.algebraic.Format")))],
+    ["Roots", ([p, o]) => rootRecords(A.roots(coefficientsFromRix(p, ".shelf.algebraic.Roots"), { complex: Boolean(options(o).complex) }))],
     ["Factor", ([p]) => {
-        const { content, factors } = A.factor(coefficientsFromRix(p, ".algebraic.Factor").map(([n, d]) => {
-            if (d !== 1n) throw new Error(".algebraic.Factor expects integer coefficients");
+        const { content, factors } = A.factor(coefficientsFromRix(p, ".shelf.algebraic.Factor").map(([n, d]) => {
+            if (d !== 1n) throw new Error(".shelf.algebraic.Factor expects integer coefficients");
             return n;
         }));
         return toRix({ content, factors: factors.map((f) => ({ factor: f.factor, multiplicity: f.multiplicity })) });
     }],
-    ["MinimalPolynomial", ([x]) => toRix(A.minimalPolynomial(num(x, ".algebraic.MinimalPolynomial")))],
+    ["MinimalPolynomial", ([x]) => toRix(A.minimalPolynomial(num(x, ".shelf.algebraic.MinimalPolynomial")))],
     ["Enclose", ([x, o]) => {
-        const a = num(x, ".algebraic.Enclose");
+        const a = num(x, ".shelf.algebraic.Enclose");
         const bits = Math.ceil((options(o).digits ?? 20) * Math.log2(10)) + 2;
         if (A.isReal(a)) {
             const [low, high] = a.interval(bits);
@@ -53,16 +53,16 @@ export const HELPERS = new Map([
         const box = a.box(bits);
         return toRix({ re: { low: box.re[0], high: box.re[1] }, im: { low: box.im[0], high: box.im[1] } });
     }],
-    ["CosPi", ([r]) => algebraicToRix(A.cosPi(ratioPair(r, ".algebraic.CosPi")))],
-    ["SinPi", ([r]) => algebraicToRix(A.sinPi(ratioPair(r, ".algebraic.SinPi")))],
-    ["TanPi", ([r]) => algebraicToRix(A.tanPi(ratioPair(r, ".algebraic.TanPi")))],
-    ["ContinuedFraction", ([x, n]) => toRix(continuedFraction(num(x, ".algebraic.ContinuedFraction"), n ? Number(whole(n, ".algebraic.ContinuedFraction")) : 20))],
+    ["CosPi", ([r]) => algebraicToRix(A.cosPi(ratioPair(r, ".shelf.algebraic.CosPi")))],
+    ["SinPi", ([r]) => algebraicToRix(A.sinPi(ratioPair(r, ".shelf.algebraic.SinPi")))],
+    ["TanPi", ([r]) => algebraicToRix(A.tanPi(ratioPair(r, ".shelf.algebraic.TanPi")))],
+    ["ContinuedFraction", ([x, n]) => toRix(continuedFraction(num(x, ".shelf.algebraic.ContinuedFraction"), n ? Number(whole(n, ".shelf.algebraic.ContinuedFraction")) : 20))],
     ["Convergents", ([terms]) => toRix(convergents(fromRix(terms).map((t) => t.numerator)))],
     ["FromContinuedFraction", ([terms, period]) => algebraicToRix(fromContinuedFraction(
         fromRix(terms).map((t) => t.numerator),
         period ? fromRix(period).map((t) => t.numerator) : null,
     ))],
-    ["FactorInteger", ([n]) => toRix(A.factorInteger(whole(n, ".algebraic.FactorInteger")))],
-    ["Totient", ([n]) => toRix(A.totient(whole(n, ".algebraic.Totient")))],
+    ["FactorInteger", ([n]) => toRix(A.factorInteger(whole(n, ".shelf.algebraic.FactorInteger")))],
+    ["Totient", ([n]) => toRix(A.totient(whole(n, ".shelf.algebraic.Totient")))],
 ]);
 

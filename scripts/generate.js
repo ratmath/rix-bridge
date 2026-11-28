@@ -6,7 +6,10 @@
  *                                   number, a BigInt, a Core Rational, ...),
  *                                   which object type each call returns, and
  *                                   the signature text that .Help shows
- *   plugins/<library>/<library>.plugin.rix.js   the plugin header and installer
+ *   src/manifest/names.json         every RiX name of every library, so RiX
+ *                                   knows the names before a library is loaded
+ *   src/loaders.js                  how each library is loaded on first use
+ *   plugins/shelf/shelf.plugin.rix.js   the plugin header and installer
  *
  *   bun scripts/generate.js
  *
@@ -14,12 +17,11 @@
  */
 
 import ts from "typescript";
-import { mkdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { LIBRARIES } from "./libraries.js";
-import { curated } from "../src/curated/index.js";
+import { LIBRARIES } from "../src/libraries.js";
 import { LibraryBridge } from "../src/library.js";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -219,50 +221,107 @@ function manifestFor(entry) {
     return { library, functions, classes, consts, types, shapes };
 }
 
-async function pluginSource(entry, manifest) {
-    // The names come from the bridge itself, so the header cannot drift from what is mounted.
-    const library = await import(entry.module ?? `ratmath/${entry.name}`);
+const moduleOf = (entry) => entry.module ?? `ratmath/${entry.name}`;
+const curatedFile = (entry) => existsSync(join(root, "src", "curated", `${entry.name}.js`)) ? `./curated/${entry.name}.js` : null;
+
+/** Every RiX name the library answers to. They come from the bridge itself, so they cannot drift from what runs. */
+async function namesOf(entry, manifest) {
+    const library = await import(moduleOf(entry));
     const { helpers } = new LibraryBridge({ name: entry.name, library, manifest }).helpers();
     const names = new Set([...helpers.values()].map((helper) => helper.name));
-    for (const name of curated[entry.name]?.helpers?.keys() ?? []) {
+    const curated = curatedFile(entry) ? await import(`../src/${curatedFile(entry).slice(2)}`) : null;
+    for (const name of curated?.HELPERS?.keys() ?? []) {
         if (helpers.has(name.toUpperCase())) names.add(`${helpers.get(name.toUpperCase()).name}Raw`);
         names.delete(helpers.get(name.toUpperCase())?.name);
         names.add(name);
     }
     names.add("Help");
-    const exports = [...names].sort();
-    const aliases = entry.aliases.length ? `aliases: [${entry.aliases.join(", ")}]\n` : "";
+    return [...names].sort();
+}
+
+/** Whether a library can hand back algebraic numbers: it is, or builds on, @ratmath/algebraic. */
+function usesAlgebraic(packageName, seen = new Set()) {
+    if (packageName === "@ratmath/algebraic") return true;
+    if (seen.has(packageName)) return false;
+    seen.add(packageName);
+    const { dependencies = {} } = JSON.parse(readFileSync(require.resolve(`${packageName}/package.json`), "utf8"));
+    return Object.keys(dependencies).filter((name) => name.startsWith("@ratmath/")).some((name) => usesAlgebraic(name, seen));
+}
+
+function loadersSource() {
+    const blocks = LIBRARIES.map((entry) => {
+        const algebraic = usesAlgebraic(entry.types?.[0] ?? `@ratmath/${entry.name}`);
+        const curated = curatedFile(entry);
+        const manifest = `./manifest/${entry.name}.json`;
+        return `    ${entry.name}: {
+        async load() {
+            ${algebraic ? 'await import("./algebraic-value.js");\n            ' : ""}return {
+                library: await import("${moduleOf(entry)}"),
+                manifest: (await import("${manifest}", { with: { type: "json" } })).default,
+                curated: ${curated ? `await import("${curated}")` : "null"},
+            };
+        },
+        loadNow(require) {
+            ${algebraic ? 'require("./algebraic-value.js");\n            ' : ""}return {
+                library: require("${moduleOf(entry)}"),
+                manifest: require("${manifest}"),
+                curated: ${curated ? `require("${curated}")` : "null"},
+            };
+        },
+    },`;
+    });
+    return `// Written by scripts/generate.js.
+//
+// How each Shelf library is loaded the first time RiX calls into it. Each
+// import is written out in full so that a bundler can split the libraries into
+// separate files. \`load\` is for hosts that can wait (a browser, before a cell
+// runs); \`loadNow\` is for Node and Bun, which can load in the middle of a call.
+
+export const LOADERS = {
+${blocks.join("\n")}
+};
+`;
+}
+
+function pluginSource() {
+    const metadata = {
+        id: "ratmath-shelf",
+        description: "The RatMath Shelf: every ratmath library, each loaded when first used (.shelf.linalg, .shelf.stats, ...).",
+        kind: "host",
+        mount: "shelf",
+        exports: [...LIBRARIES.map((entry) => entry.name), "Help", "Load", "Loaded"],
+        groups: ["RatMath", "Exact"],
+        requires: ["rix.float@2"],
+        permissions: [],
+        deterministic: true,
+        defaultEnabled: false,
+    };
+    const yaml = Object.entries(metadata).map(([key, value]) => `${key}: ${Array.isArray(value) ? `[${value.join(", ")}]` : value}`).join("\n");
     return `/**
-id: ratmath-${entry.name}
-description: ${entry.summary}, from ${entry.module ?? `@ratmath/${entry.name}`}.
-kind: host
-mount: ${entry.mount}
-${aliases}exports: [${exports.join(", ")}]
-groups: [${entry.groups.join(", ")}]
-permissions: []
-deterministic: true
-defaultEnabled: false
+${yaml}
 **/
 
 // Written by scripts/generate.js. Hand-tuned calls live in src/curated/.
 
-import * as library from "${entry.module ?? `ratmath/${entry.name}`}";
-import manifest from "../../src/manifest/${entry.name}.json" with { type: "json" };
-import { libraryInstaller } from "../../src/library.js";
-import { curated } from "../../src/curated/index.js";
+export { install } from "../../src/shelf.js";
 
-export const install = libraryInstaller({ name: "${entry.name}", library, manifest, curated: curated.${entry.name} });
+/** The header above, for hosts that register the plugin without reading this file as text. */
+export const metadata = ${JSON.stringify(metadata, null, 4)};
 `;
 }
 
 let total = 0;
+const names = {};
 for (const entry of LIBRARIES) {
     const manifest = manifestFor(entry);
     const text = JSON.stringify(manifest);
     writeFileSync(join(root, "src", "manifest", `${entry.name}.json`), text + "\n");
-    mkdirSync(join(root, "plugins", entry.name), { recursive: true });
-    writeFileSync(join(root, "plugins", entry.name, `${entry.name}.plugin.rix.js`), await pluginSource(entry, manifest));
+    names[entry.name] = await namesOf(entry, manifest);
     total += text.length;
-    console.log(`${entry.name}: ${Object.keys(manifest.functions).length} functions, ${Object.keys(manifest.classes).length} classes, ${Object.keys(manifest.consts).length} values, ${Object.keys(manifest.types).length} object types, ${manifest.shapes.length} shapes, ${(text.length / 1024).toFixed(0)} kB`);
+    console.log(`${entry.name}: ${names[entry.name].length} RiX names, ${Object.keys(manifest.functions).length} functions, ${Object.keys(manifest.classes).length} classes, ${Object.keys(manifest.consts).length} values, ${Object.keys(manifest.types).length} object types, ${manifest.shapes.length} shapes, ${(text.length / 1024).toFixed(0)} kB`);
 }
-console.log(`total ${(total / 1024).toFixed(0)} kB`);
+writeFileSync(join(root, "src", "manifest", "names.json"), JSON.stringify(names) + "\n");
+writeFileSync(join(root, "src", "loaders.js"), loadersSource());
+mkdirSync(join(root, "plugins", "shelf"), { recursive: true });
+writeFileSync(join(root, "plugins", "shelf", "shelf.plugin.rix.js"), pluginSource());
+console.log(`total ${(total / 1024).toFixed(0)} kB of manifests, ${(JSON.stringify(names).length / 1024).toFixed(0)} kB of names`);

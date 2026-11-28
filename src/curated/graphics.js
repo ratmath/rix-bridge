@@ -5,13 +5,13 @@ import { options } from "../host.js";
 const OPTION_NAMES = ["width", "height", "format", "cols", "mode", "quick", "axes", "standalone", "color"];
 const SCENE_KEYS = new Set(OPTION_NAMES.map((n) => n.toLowerCase()));
 
-/** Formula text from a string, an .analytic.Fn handle, or a sequence of either. */
+/** Formula text from a string, an .shelf.analytic.Fn handle, or a sequence of either. */
 function formulas(value, who) {
     const list = value?.type === "sequence" ? value.values : [value];
     return list.map((item) => {
         if (item?.type === "string") return item.value;
         if (item?.__ratmathAnalytic) return String(item.__ratmathAnalytic);
-        throw new Error(`${who} expects formula text such as "sin(x)", a handle from .analytic.Fn, or a list of them`);
+        throw new Error(`${who} expects formula text such as "sin(x)", a handle from .shelf.analytic.Fn, or a list of them`);
     });
 }
 
@@ -61,25 +61,25 @@ function render(vp, layers, scene) {
 }
 
 export const HELPERS = new Map([
-    // .graphics.Plot("sin(x)", -4:4, -2:2, {= format="ascii" })
+    // .shelf.graphics.Plot("sin(x)", -4:4, -2:2, {= format="ascii" })
     ["Plot", ([f, xr, yr, o]) => {
         if (yr?.type === "map" && o === undefined) [yr, o] = [undefined, yr];
         const { scene, params } = split(o);
-        const vp = viewOf(xr, yr, scene, ".graphics.Plot");
-        const layers = formulas(f, ".graphics.Plot").map((source) => frameOf(G.graph(source, params, vp), scene));
+        const vp = viewOf(xr, yr, scene, ".shelf.graphics.Plot");
+        const layers = formulas(f, ".shelf.graphics.Plot").map((source) => frameOf(G.graph(source, params, vp), scene));
         return render(vp, layers, scene);
     }],
-    // .graphics.Region("x + 2y < 3 && 0 <= x", -1:4, -1:3)
+    // .shelf.graphics.Region("x + 2y < 3 && 0 <= x", -1:4, -1:3)
     ["Region", ([c, xr, yr, o]) => {
         const { scene, params } = split(o);
-        const vp = viewOf(xr, yr, scene, ".graphics.Region");
-        return render(vp, [frameOf(G.region(text(c, ".graphics.Region"), params, vp), scene)], scene);
+        const vp = viewOf(xr, yr, scene, ".shelf.graphics.Region");
+        return render(vp, [frameOf(G.region(text(c, ".shelf.graphics.Region"), params, vp), scene)], scene);
     }],
-    // .graphics.Curve("x^2 + y^2 = 4", -3:3, -3:3)
+    // .shelf.graphics.Curve("x^2 + y^2 = 4", -3:3, -3:3)
     ["Curve", ([c, xr, yr, o]) => {
         const { scene, params } = split(o);
-        const vp = viewOf(xr, yr, scene, ".graphics.Curve");
-        return render(vp, [frameOf(G.implicit(text(c, ".graphics.Curve"), params, vp), scene)], scene);
+        const vp = viewOf(xr, yr, scene, ".shelf.graphics.Curve");
+        return render(vp, [frameOf(G.implicit(text(c, ".shelf.graphics.Curve"), params, vp), scene)], scene);
     }],
 ]);
 

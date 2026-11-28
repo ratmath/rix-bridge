@@ -1,7 +1,7 @@
 {
  "algebraic": [
   [
-   "S := .algebraic.Add(.algebraic.Sqrt(2), .algebraic.Sqrt(3)); S.ToString(20)",
+   "S := .shelf.algebraic.Add(.shelf.algebraic.Sqrt(2), .shelf.algebraic.Sqrt(3)); S.ToString(20)",
    "3.14626436994197234232…"
   ],
   [
@@ -9,303 +9,303 @@
    "3.146264369941…"
   ],
   [
-   "K := .algebraic.NumberFieldQuadratic(2); K.Of([1, 1]).Inv().ToString()",
+   "K := .shelf.algebraic.NumberFieldQuadratic(2); K.Of([1, 1]).Inv().ToString()",
    "−1 + √2"
   ],
   [
-   "Ga := .algebraic.GaloisAction([-2, 0, 0, 0, 1]); [Ga.Name(), Ga.Order(), Ga.DerivedSeries()]",
+   "Ga := .shelf.algebraic.GaloisAction([-2, 0, 0, 0, 1]); [Ga.Name(), Ga.Order(), Ga.DerivedSeries()]",
    "[D4, 8, [8, 2, 1]]"
   ],
   [
-   ".algebraic.Recognize(1.4142135623730951)[:value][:text]",
+   ".shelf.algebraic.Recognize(1.4142135623730951)[:value][:text]",
    "√2"
   ],
   [
-   ".shelfAlgebraic.FactorInteger(360)",
+   ".shelf.algebraic.FactorInteger(360)",
    "[{= prime=2, exponent=3 }, {= prime=3, exponent=2 }, {= prime=5, exponent=1 }]"
   ]
  ],
  "analytic": [
   [
-   "D := .analytic.Domain(0:1/2); X := .analytic.TMX(D, {= order=12 }); F := .analytic.Exp(.analytic.Sin(X)).Multiply(X); F.Describe()",
+   "D := .shelf.analytic.Domain(0:1/2); X := .shelf.analytic.TMX(D, {= order=12 }); F := .shelf.analytic.Exp(.shelf.analytic.Sin(X)).Multiply(X); F.Describe()",
    "Taylor model on [0, 1/2] about 1/4\n  order 12, degree 12, 96 bits\n  remainder [-3.7516187e-12, 3.7516187e-12] (width 7.5032374e-12)\n  built from: x, sin (Lagrange, |derivatives| ≤ 1), exp (Lagrange, |exp^(n+1)| ≤ e^max)"
   ],
   [
-   "Sc := .analytic.CreateScope({= digits=30 }); .shelfStats.Show(Sc.Exp(1/3), 25)",
+   "Sc := .shelf.analytic.CreateScope({= digits=30 }); .shelf.stats.Show(Sc.Exp(1/3), 25)",
    "1.3956124250860895286281253"
   ],
   [
-   ".shelfStats.Show(Sc.Integral(x -> Sc.Exp(Sc.Sin(x)), 0, 1, {= pieces=4 }), 12)",
+   ".shelf.stats.Show(Sc.Integral(x -> Sc.Exp(Sc.Sin(x)), 0, 1, {= pieces=4 }), 12)",
    "1.631869608418"
   ],
   [
-   ".analytic.Series(D, {= coefficient=(k -> 1/2^k), centre=0, rule=\"ratio\", q=1/4, order=3 })[:text]",
+   ".shelf.analytic.Series(D, {= coefficient=(k -> 1/2^k), centre=0, rule=\"ratio\", q=1/4, order=3 })[:text]",
    "1 + 1/2·x + 1/4·x^2 + 1/8·x^3 + [-1/192, 1/192]"
   ],
   [
-   ".analytic.FnRaw(\"x^2 - 2\").Value(3)",
+   ".shelf.analytic.FnRaw(\"x^2 - 2\").Value(3)",
    "7"
   ]
  ],
  "linalg": [
   [
-   ".matrix.Lu([[2, 1], [1, 3]])[:U].ToArray()",
+   ".shelf.linalg.Lu([[2, 1], [1, 3]])[:U].ToArray()",
    "[[2, 1], [0, 2..1/2]]"
   ],
   [
-   ".matrix.Norm([[1, 2], [3, 4]], \"fro\")[:text]",
+   ".shelf.linalg.Norm([[1, 2], [3, 4]], \"fro\")[:text]",
    "√30"
   ],
   [
-   ".matrix.Cond([[1, 2], [3, 4]], 2)[:text]",
+   ".shelf.linalg.Cond([[1, 2], [3, 4]], 2)[:text]",
    "(15 + √221)/2"
   ],
   [
-   ".matrix.Sqrtm([[1, 1], [0, 1]])",
+   ".shelf.linalg.Sqrtm([[1, 1], [0, 1]])",
    "[[1, 1/2], [0, 1]]"
   ],
   [
-   ".matrix.SolveRaw([[2, 1, 1], [1, 3, 2], [1, 0, 0]], [4, 5, 6])[:x].ToArray()",
+   ".shelf.linalg.SolveRaw([[2, 1, 1], [1, 3, 2], [1, 0, 0]], [4, 5, 6])[:x].ToArray()",
    "[[6], [15], [-23]]"
   ],
   [
-   ".shelfLinalg.MatrixIdentity(2).ToArray()",
+   ".shelf.linalg.MatrixIdentity(2).ToArray()",
    "[[1, 0], [0, 1]]"
   ]
  ],
  "graphics": [
   [
-   ".graphics.Zeros(\"x^2 - 4\", {= }, [-3, 3])",
+   ".shelf.graphics.Zeros(\"x^2 - 4\", {= }, [-3, 3])",
    "[{= kind=exact, exact=1, at=-2, lo=-2, hi=-2, unique=1, multiplicity=1 }, {= kind=exact, exact=1, at=2, lo=2, hi=2, unique=1, multiplicity=1 }]"
   ],
   [
-   ".graphics.FindPoles(\"1/(x - 1/3)\", {= }, [-1, 1])",
+   ".shelf.graphics.FindPoles(\"1/(x - 1/3)\", {= }, [-1, 1])",
    "[{= kind=pole, certain=1, exact=1, at=1/3, lo=1/3, hi=1/3, order=1 }]"
   ],
   [
-   ".graphics.FindHoles(\"sin(x)/x * 4\", {= }, [-8, 8])",
+   ".shelf.graphics.FindHoles(\"sin(x)/x * 4\", {= }, [-8, 8])",
    "[{= kind=hole, exact=1, at=0, lo=0, hi=0, value=4, valueApprox=4 }]"
   ],
   [
-   ".graphics.Intersections(\"x^2\", \"x + 2\", {= }, [-3, 3])",
+   ".shelf.graphics.Intersections(\"x^2\", \"x + 2\", {= }, [-3, 3])",
    "[{= kind=exact, exact=1, at=-1, lo=-1, hi=-1, unique=1, multiplicity=1, value=1 }, {= kind=exact, exact=1, at=2, lo=2, hi=2, unique=1, multiplicity=1, value=4 }]"
   ]
  ],
  "structures": [
   [
-   "G := .structures.Symmetric(4); [G.ClassEquation()[:text], G.SylowCount(2), G.SylowCount(3)]",
+   "G := .shelf.structures.Symmetric(4); [G.ClassEquation()[:text], G.SylowCount(2), G.SylowCount(3)]",
    "[24 = 1 + 3 + 6 + 6 + 8, 3, 4]"
   ],
   [
-   ".structures.Identify(.structures.GL(2, 3).SylowSubgroup(2))[:name]",
+   ".shelf.structures.Identify(.shelf.structures.GL(2, 3).SylowSubgroup(2))[:name]",
    "SD16"
   ],
   [
-   ".structures.IsIsomorphic(.structures.Dihedral(4), .structures.Quaternion())",
+   ".shelf.structures.IsIsomorphic(.shelf.structures.Dihedral(4), .shelf.structures.Quaternion())",
    "_"
   ],
   [
-   ".structures.Dihedral(6).Natural().OnColourings(2).CountOrbits().Count()",
+   ".shelf.structures.Dihedral(6).Natural().OnColourings(2).CountOrbits().Count()",
    "13"
   ],
   [
-   "R := .structures.Ring(\"x, y, z\"); .structures.Gcd(R.Poly(\"x^3 - y^3\"), R.Poly(\"x^2 - y^2\"))[:text]",
+   "R := .shelf.structures.Ring(\"x, y, z\"); .shelf.structures.Gcd(R.Poly(\"x^3 - y^3\"), R.Poly(\"x^2 - y^2\"))[:text]",
    "x − y"
   ],
   [
-   ".structures.Factor(R.Poly(\"x^3 + y^3 + z^3 - 3xyz\"))[:factors][1][:factor][:text]",
+   ".shelf.structures.Factor(R.Poly(\"x^3 + y^3 + z^3 - 3xyz\"))[:factors][1][:factor][:text]",
    "x + y + z"
   ],
   [
-   "I := .structures.Ideal(.structures.Ring(\"x, y\"), [\"x^2 + y^2 - 5\", \"x y - 2\"]); [I.Contains(\"x^4 - 5 x^2 + 4\"), I.Solve()[:count]]",
+   "I := .shelf.structures.Ideal(.shelf.structures.Ring(\"x, y\"), [\"x^2 + y^2 - 5\", \"x y - 2\"]); [I.Contains(\"x^4 - 5 x^2 + 4\"), I.Solve()[:count]]",
    "[1, 4]"
   ]
  ],
  "symbolic": [
   [
-   ".shelfSymbolic.Expand(\"(x + 1)^3\")[:text]",
+   ".shelf.symbolic.Expand(\"(x + 1)^3\")[:text]",
    "x^3 + 3*x^2 + 3*x + 1"
   ],
   [
-   ".shelfSymbolic.Factor(\"x^4 - 1\")[:text]",
+   ".shelf.symbolic.Factor(\"x^4 - 1\")[:text]",
    "(x + 1)*(x - 1)*(x^2 + 1)"
   ],
   [
-   ".shelfSymbolic.Equal(\"sqrt(x^2)\", \"x\", {= assume={= x=\"positive\" } })[:text]",
+   ".shelf.symbolic.Equal(\"sqrt(x^2)\", \"x\", {= assume={= x=\"positive\" } })[:text]",
    "equal (normal form)"
   ],
   [
-   ".shelfSymbolic.Solve(\"sqrt(x + 3) = x - 3\")[:text]",
+   ".shelf.symbolic.Solve(\"sqrt(x + 3) = x - 3\")[:text]",
    "x = 6\n  rejected x = 1: the two sides differ there by about 4"
   ],
   [
-   ".shelfSymbolic.Integrate(\"x*exp(x)\")[:text]",
+   ".shelf.symbolic.Integrate(\"x*exp(x)\")[:text]",
    "x*exp(x) - exp(x) + C   (proven: its derivative is the integrand)"
   ],
   [
-   ".shelfSymbolic.Taylor(\"tan(x)\", \"x\", 0, 5)[:text]",
+   ".shelf.symbolic.Taylor(\"tan(x)\", \"x\", 0, 5)[:text]",
    "x + 1/3*x^3 + 2/15*x^5 + …"
   ]
  ],
  "complex": [
   [
-   ".shelfComplex.Complex(\"(1 + 2i)/(3 - i)\")[:text]",
+   ".shelf.complex.Complex(\"(1 + 2i)/(3 - i)\")[:text]",
    "1/10 + 7/10i"
   ],
   [
-   "Z := .shelfComplex.Complex(1, 2); Z.Mul(Z)[:text]",
+   "Z := .shelf.complex.Complex(1, 2); Z.Mul(Z)[:text]",
    "-3 + 4i"
   ],
   [
-   ".shelfComplex.Sqrt(\"3 + 4i\")[:text]",
+   ".shelf.complex.Sqrt(\"3 + 4i\")[:text]",
    "2 + i"
   ],
   [
-   ".shelfComplex.Zeros(\"exp(z) - 3z\", .shelfComplex.Rect(-1:3, -2:2)).Count()",
+   ".shelf.complex.Zeros(\"exp(z) - 3z\", .shelf.complex.Rect(-1:3, -2:2)).Count()",
    "2"
   ]
  ],
  "cayley": [
   [
-   ".shelfCayley.Quaternion(\"1 + 2i\").Mul(\"j\")[:text]",
+   ".shelf.cayley.Quaternion(\"1 + 2i\").Mul(\"j\")[:text]",
    "j + 2k"
   ],
   [
-   ".shelfCayley.Rotate(\"1 + k\", [1, 0, 0])",
+   ".shelf.cayley.Rotate(\"1 + k\", [1, 0, 0])",
    "[0, 1, 0]"
   ],
   [
-   ".shelfCayley.FourSquares(2026)",
+   ".shelf.cayley.FourSquares(2026)",
    "[23, 23, 22, 22]"
   ]
  ],
  "discrete": [
   [
-   ".discrete.Binomial(100, 50)",
+   ".shelf.discrete.Binomial(100, 50)",
    "100891344545564193334812497256"
   ],
   [
-   "P := .discrete.Permutations(20); [P.Count(), P.Rank(P.Unrank(10^18))]",
+   "P := .shelf.discrete.Permutations(20); [P.Count(), P.Rank(P.Unrank(10^18))]",
    "[2432902008176640000, 1000000000000000000]"
   ],
   [
-   "Gr := .discrete.Graph(\"a-b:0.1 b-c:0.2 c-d:0.3 a-d:0.6\"); .discrete.ShortestPath(Gr, \"a\", \"d\")[:distance]",
+   "Gr := .shelf.discrete.Graph(\"a-b:0.1 b-c:0.2 c-d:0.3 a-d:0.6\"); .shelf.discrete.ShortestPath(Gr, \"a\", \"d\")[:distance]",
    "3/5"
   ],
   [
-   ".discrete.Bipartition(.discrete.Graph(\"1-2 2-3 3-1\"))",
+   ".shelf.discrete.Bipartition(.shelf.discrete.Graph(\"1-2 2-3 3-1\"))",
    "{= bipartite=_, oddCycle=[2, 1, 3, 2] }"
   ],
   [
-   ".discrete.SpanningTreeCount(.discrete.Complete(10))",
+   ".shelf.discrete.SpanningTreeCount(.shelf.discrete.Complete(10))",
    "100000000"
   ],
   [
-   ".discrete.Stirling1(5, 2, {= signed=1 })",
+   ".shelf.discrete.Stirling1(5, 2, {= signed=1 })",
    "-50"
   ],
   [
-   ".discrete.SetPartitions(5).Random(.discrete.Rng(\"experiment 3\"))",
+   ".shelf.discrete.SetPartitions(5).Random(.shelf.discrete.Rng(\"experiment 3\"))",
    "[[1, 2, 3], [4], [5]]"
   ]
  ],
  "stats": [
   [
-   ".shelfStats.Dice(2).Prob(p -> p[1] + p[2] == 7)",
+   ".shelf.stats.Dice(2).Prob(p -> p[1] + p[2] == 7)",
    "1/6"
   ],
   [
-   ".shelfStats.BinomialTest(14, 20, 1/2).PValue()",
+   ".shelf.stats.BinomialTest(14, 20, 1/2).PValue()",
    "15115/131072"
   ],
   [
-   ".shelfStats.Show(.shelfStats.Normal().Quantile(0.975), 18)",
+   ".shelf.stats.Show(.shelf.stats.Normal().Quantile(0.975), 18)",
    "1.95996398454005424…"
   ],
   [
-   ".shelfStats.Variance([1, 2, 3, 4], {= population=1 })",
+   ".shelf.stats.Variance([1, 2, 3, 4], {= population=1 })",
    "1..1/4"
   ],
   [
-   ".shelfStats.Binomial(10, 1/3).Pmf(3)",
+   ".shelf.stats.Binomial(10, 1/3).Pmf(3)",
    "5120/19683"
   ],
   [
-   ".shelfStats.LinearModel([[1], [2], [3], [4]], [2, 4, 5, 8])[:text]",
+   ".shelf.stats.LinearModel([[1], [2], [3], [4]], [2, 4, 5, 8])[:text]",
    "y = 0 + 19/10·x1  (n = 4, R² = 361/375)"
   ],
   [
-   ".shelfStats.EstimatorStudy({= model=.shelfStats.Model({= truth=[2, 0.5], x=[0,1,2,3,4,5,6,7,8,9], noise=.shelfStats.Normal(0, 1) }), n=50, truth=0.5, runs=200, seed=1, estimator=(d -> .shelfStats.Fast().LeastSquares(d.X(), d.Y()).Slope()) })[:text]",
+   ".shelf.stats.EstimatorStudy({= model=.shelf.stats.Model({= truth=[2, 0.5], x=[0,1,2,3,4,5,6,7,8,9], noise=.shelf.stats.Normal(0, 1) }), n=50, truth=0.5, runs=200, seed=1, estimator=(d -> .shelf.stats.Fast().LeastSquares(d.X(), d.Y()).Slope()) })[:text]",
    "mean 0.49648, sd 0.049835, bias -0.003518 ± 0.0069067, rmse 0.049834 (simulated: 200 runs, seed 1)"
   ]
  ],
  "numtheory": [
   [
-   ".numtheory.VerifyCertificate(.numtheory.ProvePrime(2^127 - 1)[:certificate])",
+   ".shelf.numtheory.VerifyCertificate(.shelf.numtheory.ProvePrime(2^127 - 1)[:certificate])",
    "{= valid=1 }"
   ],
   [
-   ".numtheory.FormatFactors(.numtheory.Factor(2^64 + 1))",
+   ".shelf.numtheory.FormatFactors(.shelf.numtheory.Factor(2^64 + 1))",
    "274177 · 67280421310721"
   ],
   [
-   ".numtheory.PellSolutions(2, 7).Solutions(4)",
+   ".shelf.numtheory.PellSolutions(2, 7).Solutions(4)",
    "[[3, 1], [5, 3], [13, 9], [27, 19]]"
   ],
   [
-   ".numtheory.ClassGroup(-3299).Structure()",
+   ".shelf.numtheory.ClassGroup(-3299).Structure()",
    "[3, 9]"
   ],
   [
-   ".numtheory.Padic(-1, 5).Sqrt().ToString(12)",
+   ".shelf.numtheory.Padic(-1, 5).Sqrt().ToString(12)",
    "…223032431212"
   ],
   [
-   ".numtheory.RingOfIntegers([-19, 0, 0, 1]).DescribePrime(3)[:text]",
+   ".shelf.numtheory.RingOfIntegers([-19, 0, 0, 1]).DescribePrime(3)[:text]",
    "3·O = (3, 2/3 − (1/3)α − (1/3)α²) · (3, 1/3 + (1/3)α + (1/3)α²)²"
   ],
   [
-   ".numtheory.LValueExact(.numtheory.KroneckerCharacter(-23), 0)",
+   ".shelf.numtheory.LValueExact(.shelf.numtheory.KroneckerCharacter(-23), 0)",
    "3"
   ],
   [
-   ".numtheory.ContinuedFraction(.algebraic.Sqrt(2), 6)",
+   ".shelf.numtheory.ContinuedFraction(.shelf.algebraic.Sqrt(2), 6)",
    "[1, 2, 2, 2, 2, 2]"
   ]
  ],
  "logic": [
   [
-   ".shelfLogic.Parse(\"~p & q -> (r | s)\")[:text]",
+   ".shelf.logic.Parse(\"~p & q -> (r | s)\")[:text]",
    "(¬p ∧ q) → (r ∨ s)"
   ],
   [
-   ".shelfLogic.Valid(\"((p -> q) & (q -> r)) -> (p -> r)\")[:status]",
+   ".shelf.logic.Valid(\"((p -> q) & (q -> r)) -> (p -> r)\")[:status]",
    "valid"
   ],
   [
-   ".shelfLogic.Entails(\"p -> q, q\", \"p\")[:countermodel]",
+   ".shelf.logic.Entails(\"p -> q, q\", \"p\")[:countermodel]",
    "{= p=_, q=1 }"
   ],
   [
-   ".shelfLogic.Simplify(\"(a & b) | (~a & c) | (b & c)\")[:text]",
+   ".shelf.logic.Simplify(\"(a & b) | (~a & c) | (b & c)\")[:text]",
    "(a ∧ b) ∨ (¬a ∧ c)"
   ],
   [
-   ".shelfLogic.Syllogism(\"All men are mortal\", \"All Greeks are men\", \"All Greeks are mortal\")[:name]",
+   ".shelf.logic.Syllogism(\"All men are mortal\", \"All Greeks are men\", \"All Greeks are mortal\")[:name]",
    "Barbara"
   ],
   [
-   ".shelfLogic.EquivalentAutomata(\"a*b*\", \"(a|b)*\")",
+   ".shelf.logic.EquivalentAutomata(\"a*b*\", \"(a|b)*\")",
    "{= equivalent=_, word=ba, acceptedBy=second }"
   ],
   [
-   ".shelfLogic.ModalValid(\"□p → □□p\", {= system=\"S4\" })[:status]",
+   ".shelf.logic.ModalValid(\"□p → □□p\", {= system=\"S4\" })[:status]",
    "valid"
   ]
  ],
  "chaos": [
   [
-   "L := .chaos.Logistic(4); L.Orbit(1/3, 3)",
+   "L := .shelf.chaos.Logistic(4); L.Orbit(1/3, 3)",
    "[1/3, 8/9, 32/81, 6272/6561]"
   ],
   [
@@ -313,7 +313,7 @@
    "(5 − √5)/8"
   ],
   [
-   ".chaos.Itinerary(L, 1/10, 12)",
+   ".shelf.chaos.Itinerary(L, 1/10, 12)",
    "LLRLRRRLLRLR"
   ],
   [
@@ -323,49 +323,49 @@
  ],
  "geo": [
   [
-   "Tr := .geo.Triangle([0, 0], [4, 0], [1, 3]); [Tr.Circumcenter()[:text], Tr.EulerLine()[:text]]",
+   "Tr := .shelf.geo.Triangle([0, 0], [4, 0], [1, 3]); [Tr.Circumcenter()[:text], Tr.EulerLine()[:text]]",
    "[(2, 1), y - 1 = 0]"
   ],
   [
-   ".geo.Theorems().Feuerbach(Tr)[:holds]",
+   ".shelf.geo.Theorems().Feuerbach(Tr)[:holds]",
    "1"
   ],
   [
-   ".geo.Rotation([0, 0], 1/6).Apply([1, 0])[:text]",
+   ".shelf.geo.Rotation([0, 0], 1/6).Apply([1, 0])[:text]",
    "(1/2, √3/2)"
   ],
   [
-   ".geo.Pick([[0, 0], [5, 0], [0, 5]])",
+   ".shelf.geo.Pick([[0, 0], [5, 0], [0, 5]])",
    "{= area=12..1/2, interior=6, boundary=15, formula=12..1/2, holds=1 }"
   ],
   [
-   ".geo.Metric(\"taxicab\").Pi()",
+   ".shelf.geo.Metric(\"taxicab\").Pi()",
    "4"
   ],
   [
-   ".geo.Distance([0, 0], [3, 4])",
+   ".shelf.geo.Distance([0, 0], [3, 4])",
    "5"
   ]
  ],
  "finance": [
   [
-   "Ln := .finance.Loan({= principal=250000, rate=\"6%\", periods=360 }); [.finance.Show(Ln.Payment(), 2), .finance.Show(Ln[:totals][:interest], 2)]",
+   "Ln := .shelf.finance.Loan({= principal=250000, rate=\"6%\", periods=360 }); [.shelf.finance.Show(Ln.Payment(), 2), .shelf.finance.Show(Ln[:totals][:interest], 2)]",
    "[1498.88, 289593.14]"
   ],
   [
-   ".finance.Irr([-1000, 2300, -1320])[:rates][2][:rate]",
+   ".shelf.finance.Irr([-1000, 2300, -1320])[:rates][2][:rate]",
    "1/5"
   ],
   [
-   ".finance.Irr([-1000, 2000, -1500])[:count]",
+   ".shelf.finance.Irr([-1000, 2000, -1500])[:count]",
    "0"
   ],
   [
-   "B := .finance.Bond({= coupon=5/100, periods=20 }); [B.Yield(100), .finance.Show(B.Price(6/100)[:clean], 6)]",
+   "B := .shelf.finance.Bond({= coupon=5/100, periods=20 }); [B.Yield(100), .shelf.finance.Show(B.Price(6/100)[:clean], 6)]",
    "[1/20, 92.561263]"
   ],
   [
-   "[.finance.Round(2.345), .finance.Round(2.345, {= mode=\"half-up\" })]",
+   "[.shelf.finance.Round(2.345), .shelf.finance.Round(2.345, {= mode=\"half-up\" })]",
    "[2..17/50, 2..7/20]"
   ]
  ]

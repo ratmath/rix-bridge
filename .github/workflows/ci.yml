@@ -21,4 +21,4 @@ jobs:
       - name: Tests
         run: bun run test
       - name: Generated files are up to date
-        run: bun run generate && git diff --exit-code -- src/manifest plugins
+        run: bun run generate && git diff --exit-code -- src/manifest src/loaders.js plugins
