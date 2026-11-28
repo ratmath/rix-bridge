@@ -12,12 +12,15 @@
  * to .algebraic and .matrix helpers and stay exact.
  */
 
-import * as A from "@ratmath/algebraic";
+import * as A from "ratmath/algebraic";
 import { exact, fromRix, toRix } from "./convert.js";
 import { carry, tagged } from "./host.js";
 
 const KEY = "__ratmathAlgebraic";
 const ENCLOSURE_BITS = 24;
+
+/** Set by src/library.js: gives the record the number's own methods (ToString, Conjugates, ...). */
+export const decoration = { methods: null };
 
 const pairOf = (q) => [q.numerator, q.denominator];
 
@@ -37,7 +40,9 @@ export function algebraicToRix(a) {
     }
     const value = toRix(fields);
     carry(value, KEY, a);
-    return tagged(value, "AlgebraicNumber");
+    tagged(value, "AlgebraicNumber");
+    decoration.methods?.(value, a);
+    return value;
 }
 
 /** A RiX value as a library algebraic number: a carried one, or an exact rational. */

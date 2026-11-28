@@ -1,98 +1,21 @@
 /**
 id: ratmath-graphics
-description: Certified plots, shaded regions and implicit curves from @ratmath/graphics, as SVG, TikZ or text.
+description: Certified plots, regions and curves as SVG, TikZ, PGFPlots or text, from @ratmath/graphics.
 kind: host
-mount: graphics
-exports: [Plot, Region, Curve]
+mount: shelfGraphics
+aliases: [graphics]
+exports: [AmortisationChart, Animate, AnimationPNG, AnimationSVG, Area, AreaBetween, AreaUnder, Arrow, Arrow3d, AsciiElements, AsciiText, Atoms, Attractor3d, AutomatonFigure, AxesPrimitives, BalanceChart, Bars, BifurcationFigure, BipartiteLayout, Bisector, BoxPlot, CATEGORY, CONSTANTS, Call, Camera, Centroid, CertifyGraph, CertifyParametric, Circle, CircleClass, CircleLayout, Circumcircle, Classify, CobwebFigure, ColumnRationals, CompileExact, CompileFloat, CompileInterval, ConicAtoms, ConicType, Contours, ConvergenceFigure, ConvexHull, CountCrossings, CurvatureSurface, Curve, CurveOnSurface, Denominators, DensityFigure, Derive, Describe, DescribeFeatures, Dist2, Distance, DivergingColor, Dnf, DomainArguments, Dot, DrawAsymptotes, DrawCanvas, DrawGraph, DrawMarkers, DrawScene, EncodePNG, EndpointsGenerator, EqualBox, EscapeFigure, ExactConicRegion, ExactLinearRegion, ExtentOf, ExtremaGenerator, FUNCTIONS, FanChart, FeatureLabels, Features, FeaturesGenerator, Figure, FigureASCII, FigurePDF, FigurePNG, FigureSVG, FigureSize, FigureTikZ, FigureViewport, FindEndpoints, FindExtrema, FindHoles, FindInflections, FindIntersections, FindPoles, FindZeros, FiveNumbers, FloatFeatures, FloatZeros, Format, FrameAlongCurve, FrameFrames, FramesPNG, FramesSVG, FreeVariables, GradientAt, GradientField, Graph, GraphData, GridLayout, Help, Histogram, HistogramFigure, Image, Implicit, InflectionsGenerator, InterpolationFigure, Intersect, Intersections, IntersectionsGenerator, Interval, IsRationalOnly, IsSimple, KripkeFigure, Label, LayeredLayout, Legend, LifeFigure, Line, LineChart, LineClass, LinearForm, LinearPieces, Live, Locate, LogScale, MarkerList, Midpoint, MountLabels, NegationFree, NewtonFigure, NiceStep, NotConic, Num, Op, Orbit, OrbitFigure, Orientation, PALETTE, Paint, Parallel, ParameterFrames, ParameterSteps, Parametric, ParametricSurface, Parse, ParseCondition, Path, PayoffFigure, PdfContent, PdfTextRuns, Perpendicular, PhasePortrait, Plot, Point, PointClass, PointCloudFigure, Points3d, Polar, PolesGenerator, Polygon, PolygonClass, PolygonsFigure, PowerCurve, PrecisionFor, Primitives, Project, Project3d, ProofTreeFigure, QqPlot, QuadratureFigure, RadicalTeX, RampColor, Rasterize, RationalForm, Ray, Refinement, Reflect, Region, RegionRaw, ReturnMapFigure, RiemannSum, SampleFloat, SampleParametric, SamplingBuildUp, Scatter, ScatterFit, SceneASCII, ScenePDF, ScenePGFPlots, ScenePNG, SceneSVG, SceneTikZ, Secant, Segment, Segment3d, SegmentsFigure, Shade, Shapes, SignedArea, SimplestBetween, SimplifyPolyline, SketchImplicit, SketchRegion, SlopeField, SolidFigure, SolutionCurve, SolutionFrames, SpaceCurve, SpaceViewport, SpacetimeFigure, SpringLayout, Sqrt, SquareFree, StabilityRegion, StepsFigures, Surd, SurdClass, SurdFrom, SurdSqrt, Surface, SvgElements, Tangent, TangentPlane, TaylorPolynomial, TexToText, Text, TikzAxes, TikzElements, ToAst, ToNumber, ToRational, ToSVG, TreeLayout, TreeLayoutOf, TruthTreeFigure, TutteLayout, V, VectorField, VennFigure, Viewport, WithAlgebraicForms, YieldCurveFigure, ZeroContour, Zeros, ZerosGenerator]
 groups: [Graphics, Certified]
 permissions: []
 deterministic: true
 defaultEnabled: false
 **/
 
-import * as G from "@ratmath/graphics";
-import { intervalArg, rixString } from "../../src/convert.js";
-import { collectionInstaller, options } from "../../src/host.js";
+// Written by scripts/generate.js. Hand-tuned calls live in src/curated/.
 
-const OPTION_NAMES = ["width", "height", "format", "cols", "mode", "quick", "axes", "standalone", "color"];
-const SCENE_KEYS = new Set(OPTION_NAMES.map((n) => n.toLowerCase()));
+import * as library from "ratmath/graphics";
+import manifest from "../../src/manifest/graphics.json" with { type: "json" };
+import { libraryInstaller } from "../../src/library.js";
+import { curated } from "../../src/curated/index.js";
 
-/** Formula text from a string, an .analytic.Fn handle, or a sequence of either. */
-function formulas(value, who) {
-    const list = value?.type === "sequence" ? value.values : [value];
-    return list.map((item) => {
-        if (item?.type === "string") return item.value;
-        if (item?.__ratmathAnalytic) return String(item.__ratmathAnalytic);
-        throw new Error(`${who} expects formula text such as "sin(x)", a handle from .analytic.Fn, or a list of them`);
-    });
-}
-
-const text = (value, who) => {
-    if (value?.type !== "string") throw new Error(`${who} expects text such as "x + 2y < 3"`);
-    return value.value;
-};
-
-const asString = (q) => `${q.numerator}/${q.denominator}`;
-
-/** Viewport from x and y ranges (RiX intervals) and the options map. */
-function viewOf(xr, yr, opts, who) {
-    const x = intervalArg(xr, who);
-    const y = yr ? intervalArg(yr, who) : x;
-    return G.viewport({
-        x: [asString(x.low), asString(x.high)],
-        y: [asString(y.low), asString(y.high)],
-        width: opts.width ?? 480,
-        height: opts.height ?? 320,
-    });
-}
-
-/** Split an options map into scene options and formula parameters ({= a=2 }). */
-function split(o) {
-    const all = options(o, OPTION_NAMES);
-    const scene = {};
-    const params = {};
-    for (const [key, value] of Object.entries(all)) {
-        if (SCENE_KEYS.has(key.toLowerCase())) scene[key] = value;
-        else params[key] = value && typeof value === "object" && "numerator" in value ? asString(value) : value;
-    }
-    return { scene, params };
-}
-
-/** Certified frame by default; the float sketch with {= quick=1 }. */
-const frameOf = (job, scene) => (scene.quick ? job.quick.value : job.exact());
-
-function render(vp, layers, scene) {
-    const axes = scene.axes === undefined ? true : Boolean(scene.axes);
-    switch (String(scene.format ?? "svg").toLowerCase()) {
-        case "svg": return rixString(G.sceneSVG(vp, layers, { axes }));
-        case "ascii": case "text": return rixString(G.sceneASCII(vp, layers, { axes, cols: scene.cols ?? 72, mode: scene.mode ?? "ascii" }));
-        case "tikz": return rixString(G.sceneTikZ(vp, layers, { axes, standalone: Boolean(scene.standalone) }));
-        case "pgfplots": return rixString(G.scenePGFPlots(vp, layers, { axes, standalone: Boolean(scene.standalone) }));
-        default: throw new Error(`.graphics: format must be "svg", "ascii", "tikz" or "pgfplots", not "${scene.format}"`);
-    }
-}
-
-export const HELPERS = new Map([
-    // .graphics.Plot("sin(x)", -4:4, -2:2, {= format="ascii" })
-    ["Plot", ([f, xr, yr, o]) => {
-        if (yr?.type === "map" && o === undefined) [yr, o] = [undefined, yr];
-        const { scene, params } = split(o);
-        const vp = viewOf(xr, yr, scene, ".graphics.Plot");
-        const layers = formulas(f, ".graphics.Plot").map((source) => frameOf(G.graph(source, params, vp), scene));
-        return render(vp, layers, scene);
-    }],
-    // .graphics.Region("x + 2y < 3 && 0 <= x", -1:4, -1:3)
-    ["Region", ([c, xr, yr, o]) => {
-        const { scene, params } = split(o);
-        const vp = viewOf(xr, yr, scene, ".graphics.Region");
-        return render(vp, [frameOf(G.region(text(c, ".graphics.Region"), params, vp), scene)], scene);
-    }],
-    // .graphics.Curve("x^2 + y^2 = 4", -3:3, -3:3)
-    ["Curve", ([c, xr, yr, o]) => {
-        const { scene, params } = split(o);
-        const vp = viewOf(xr, yr, scene, ".graphics.Curve");
-        return render(vp, [frameOf(G.implicit(text(c, ".graphics.Curve"), params, vp), scene)], scene);
-    }],
-]);
-
-export const install = collectionInstaller(HELPERS);
+export const install = libraryInstaller({ name: "graphics", library, manifest, curated: curated.graphics });

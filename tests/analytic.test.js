@@ -7,7 +7,7 @@ describe("ratmath-analytic bridge", () => {
         expect(rix('F := .analytic.Fn("2x^2 - 1"); [F(1/2), .analytic.Value(F, 3)]')).toBe("[-1/2, 17]");
         expect(rix('.analytic.Range(F, 0:1)')).toBe("-1:1");
         expect(rix('.analytic.Integral(F, 0, 1)')).toBe("-1/3");
-        expect(rix('.analytic.Formula(.analytic.Derivative(F))')).toBe('2*(2*x)');
+        expect(rix('.analytic.Formula(.analytic.Derivative(F))')).toBe('4*x');
     });
 
     test("elementary functions return certified enclosures", () => {

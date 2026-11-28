@@ -12,22 +12,34 @@
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { readPluginHeader } from "@ratmath/rix";
-import { install as installAnalytic } from "./plugins/analytic/analytic.plugin.rix.js";
-import { install as installLinalg } from "./plugins/linalg/linalg.plugin.rix.js";
-import { install as installAlgebraic } from "./plugins/algebraic/algebraic.plugin.rix.js";
-import { install as installGraphics } from "./plugins/graphics/graphics.plugin.rix.js";
+import { install as algebraic } from "./plugins/algebraic/algebraic.plugin.rix.js";
+import { install as analytic } from "./plugins/analytic/analytic.plugin.rix.js";
+import { install as linalg } from "./plugins/linalg/linalg.plugin.rix.js";
+import { install as graphics } from "./plugins/graphics/graphics.plugin.rix.js";
+import { install as structures } from "./plugins/structures/structures.plugin.rix.js";
+import { install as symbolic } from "./plugins/symbolic/symbolic.plugin.rix.js";
+import { install as complex } from "./plugins/complex/complex.plugin.rix.js";
+import { install as cayley } from "./plugins/cayley/cayley.plugin.rix.js";
+import { install as discrete } from "./plugins/discrete/discrete.plugin.rix.js";
+import { install as stats } from "./plugins/stats/stats.plugin.rix.js";
+import { install as numtheory } from "./plugins/numtheory/numtheory.plugin.rix.js";
+import { install as logic } from "./plugins/logic/logic.plugin.rix.js";
+import { install as chaos } from "./plugins/chaos/chaos.plugin.rix.js";
+import { install as geo } from "./plugins/geo/geo.plugin.rix.js";
+import { install as finance } from "./plugins/finance/finance.plugin.rix.js";
 
 export { toRix, fromRix } from "./src/convert.js";
+export { LibraryBridge, libraryInstaller, hostOf } from "./src/library.js";
 
 const here = (relative) => fileURLToPath(new URL(relative, import.meta.url));
+const installers = { algebraic, analytic, linalg, graphics, structures, symbolic, complex, cayley, discrete, stats, numtheory, logic, chaos, geo, finance };
 
-/** Every bridge plugin: its source file and its installer. */
-export const bridgePlugins = Object.freeze([
-    { file: here("./plugins/analytic/analytic.plugin.rix.js"), install: installAnalytic },
-    { file: here("./plugins/linalg/linalg.plugin.rix.js"), install: installLinalg },
-    { file: here("./plugins/algebraic/algebraic.plugin.rix.js"), install: installAlgebraic },
-    { file: here("./plugins/graphics/graphics.plugin.rix.js"), install: installGraphics },
-]);
+/** Every bridge plugin: its library, its source file and its installer. */
+export const bridgePlugins = Object.freeze(Object.entries(installers).map(([library, install]) => Object.freeze({
+    library,
+    file: here(`./plugins/${library}/${library}.plugin.rix.js`),
+    install,
+})));
 
 /**
  * Add the bridge plugins to a RiX PluginCatalog and approve their installers.
