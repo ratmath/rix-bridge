@@ -32,7 +32,7 @@ plugins stay as they are.
 | `.shelf.structures` | `@ratmath/structures` | Several-variable polynomials, Gröbner bases, groups, rings, fields and Galois theory |
 | `.shelf.symbolic` | `@ratmath/symbolic` | Verified simplification, solving, calculus and step-by-step explanations |
 | `.shelf.complex` | `@ratmath/complex` | Exact complex numbers, quaternions, octonions, Möbius maps and certified complex analysis |
-| `.shelf.cayley` | `@ratmath/complex/cayley` | Exact quaternions, octonions, Cayley–Dickson algebras, rotations and Hurwitz integers |
+| `.shelf.cayley` | `ratmath/complex/cayley` | Exact quaternions, octonions, Cayley–Dickson algebras, rotations and Hurwitz integers |
 | `.shelf.discrete` | `@ratmath/discrete` | Counting, graphs, games, codes, linear programs and exact series |
 | `.shelf.stats` | `@ratmath/stats` | Exact probability, distributions, tests, regression and seeded simulation |
 | `.shelf.numtheory` | `@ratmath/numtheory` | Primes with certificates, factoring, elliptic curves, class groups, zeta and L values |
@@ -70,11 +70,10 @@ rix --ratmath=PATH program.rix     # a local checkout of this repository
 `--ratmath` registers the plugin and loads it, so no `.Plugin.Load` is
 needed. RiX must be on Core 0.12.
 
-The Shelf libraries are not on npm yet. Until they are, `package.json` here
-installs them from GitHub through `overrides`, which only work in a checkout
-of this repository: clone it, run `bun install`, and use `--ratmath=PATH`.
-When `ratmath` is published with the libraries, the `overrides` go and
-`"ratmath"` becomes an npm range (`scripts/pin.js` says how).
+The libraries come from npm through the `ratmath` package (0.12 and later),
+so `bun add @ratmath/rix-bridge` next to your programs is enough once this
+package is published. Until then, clone this repository, run `bun install`,
+and use `--ratmath=PATH`.
 
 ## Use from JavaScript
 
