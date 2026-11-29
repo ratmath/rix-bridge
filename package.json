@@ -24,8 +24,7 @@
   },
   "dependencies": {
     "@ratmath/core": "^0.12.0",
-    "ratmath": "github:ratmath/shelf#c52ae73a56",
-    "@ratmath/complex": ">=0.3.0"
+    "ratmath": "^0.12.0"
   },
   "peerDependencies": {
     "@ratmath/rix": ">=0.1.0"
@@ -35,23 +34,6 @@
     "typescript": "5.9"
   },
   "license": "MIT",
-  "overrides": {
-    "@ratmath/core": "^0.12.0",
-    "@ratmath/algebraic": "github:ratmath/algebraic#04a08983c4",
-    "@ratmath/analytic": "github:ratmath/analytic#08d78e76c6",
-    "@ratmath/linalg": "github:ratmath/linalg#77cf8421ed",
-    "@ratmath/graphics": "github:ratmath/graphics#17713ff778",
-    "@ratmath/structures": "github:ratmath/structures#0eabfd21b8",
-    "@ratmath/symbolic": "github:ratmath/symbolic#decb4bfe64",
-    "@ratmath/complex": "github:ratmath/complex#180da31203",
-    "@ratmath/discrete": "github:ratmath/discrete#94d099ae65",
-    "@ratmath/stats": "github:ratmath/stats#8f9d83c745",
-    "@ratmath/numtheory": "github:ratmath/numtheory#e340cee37f",
-    "@ratmath/logic": "github:ratmath/logic#29a99e9818",
-    "@ratmath/chaos": "github:ratmath/chaos#a0dd13b9d0",
-    "@ratmath/geo": "github:ratmath/geo#f147654b26",
-    "@ratmath/finance": "github:ratmath/finance#4d9d4e857d"
-  },
   "engines": {
     "bun": ">=1.4.2",
     "node": ">=22"

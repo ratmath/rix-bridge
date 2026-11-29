@@ -131,14 +131,14 @@ export const LOADERS = {
     cayley: {
         async load() {
             return {
-                library: await import("@ratmath/complex/cayley"),
+                library: await import("ratmath/complex/cayley"),
                 manifest: (await import("./manifest/cayley.json", { with: { type: "json" } })).default,
                 curated: null,
             };
         },
         loadNow(require) {
             return {
-                library: require("@ratmath/complex/cayley"),
+                library: require("ratmath/complex/cayley"),
                 manifest: require("./manifest/cayley.json"),
                 curated: null,
             };

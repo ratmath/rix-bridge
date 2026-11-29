@@ -16,7 +16,7 @@ export const LIBRARIES = [
     { name: "structures", groups: ["Algebra", "Exact"], summary: "Several-variable polynomials, Gröbner bases, groups, rings, fields and Galois theory" },
     { name: "symbolic", groups: ["Symbolic", "Exact"], summary: "Verified simplification, solving, calculus and step-by-step explanations" },
     { name: "complex", groups: ["Complex", "Exact"], summary: "Exact complex numbers, quaternions, octonions, Möbius maps and certified complex analysis" },
-    { name: "cayley", module: "@ratmath/complex/cayley", types: ["@ratmath/complex", "cayley.d.ts"], groups: ["Complex", "Exact"], summary: "Exact quaternions, octonions, Cayley–Dickson algebras, rotations and Hurwitz integers" },
+    { name: "cayley", module: "ratmath/complex/cayley", types: ["@ratmath/complex", "cayley.d.ts"], groups: ["Complex", "Exact"], summary: "Exact quaternions, octonions, Cayley–Dickson algebras, rotations and Hurwitz integers" },
     { name: "discrete", groups: ["Discrete", "Exact"], summary: "Counting, graphs, games, codes, linear programs and exact series" },
     { name: "stats", groups: ["Statistics", "Exact"], summary: "Exact probability, distributions, tests, regression and seeded simulation" },
     { name: "numtheory", groups: ["NumberTheory", "Exact"], summary: "Primes with certificates, factoring, elliptic curves, class groups, zeta and L values" },

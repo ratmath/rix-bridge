@@ -5,9 +5,8 @@
     "": {
       "name": "@ratmath/rix-bridge",
       "dependencies": {
-        "@ratmath/complex": ">=0.3.0",
         "@ratmath/core": "^0.12.0",
-        "ratmath": "github:ratmath/shelf#c52ae73a56",
+        "ratmath": "^0.12.0",
       },
       "devDependencies": {
         "@ratmath/rix": "github:ratmath/rix#d630803844",
@@ -17,23 +16,6 @@
         "@ratmath/rix": ">=0.1.0",
       },
     },
-  },
-  "overrides": {
-    "@ratmath/algebraic": "github:ratmath/algebraic#04a08983c4",
-    "@ratmath/analytic": "github:ratmath/analytic#08d78e76c6",
-    "@ratmath/chaos": "github:ratmath/chaos#a0dd13b9d0",
-    "@ratmath/complex": "github:ratmath/complex#180da31203",
-    "@ratmath/core": "^0.12.0",
-    "@ratmath/discrete": "github:ratmath/discrete#94d099ae65",
-    "@ratmath/finance": "github:ratmath/finance#4d9d4e857d",
-    "@ratmath/geo": "github:ratmath/geo#f147654b26",
-    "@ratmath/graphics": "github:ratmath/graphics#17713ff778",
-    "@ratmath/linalg": "github:ratmath/linalg#77cf8421ed",
-    "@ratmath/logic": "github:ratmath/logic#29a99e9818",
-    "@ratmath/numtheory": "github:ratmath/numtheory#e340cee37f",
-    "@ratmath/stats": "github:ratmath/stats#8f9d83c745",
-    "@ratmath/structures": "github:ratmath/structures#0eabfd21b8",
-    "@ratmath/symbolic": "github:ratmath/symbolic#decb4bfe64",
   },
   "packages": {
     "@codemirror/language": ["@codemirror/language@6.13.1", "", { "dependencies": { "@codemirror/state": "^6.0.0", "@codemirror/streamparser": "^6.0.0", "@codemirror/view": "^6.23.0", "@lezer/common": "^1.5.0", "@lezer/highlight": "^1.0.0", "@lezer/lr": "^1.0.0", "style-mod": "^4.0.0" } }, "sha512-zfvU2r3TyylQLMj/te+5CnQ0rSqZi8B1oTCBbQkagcLW4Xc6imab6qN+pEJhsuNOLaJqiRyBXp9UhWA1DhVvDw=="],
@@ -52,41 +34,41 @@
 
     "@marijn/find-cluster-break": ["@marijn/find-cluster-break@1.0.4", "", {}, "sha512-Wy0V7+SGUjnF9/TkiM1hKVDPj7jKXduPNboMVtHTA8dySMURWqfg/JZ9E2Sq8JgSJmkl7k7Qe9FLeMSrSraWmQ=="],
 
-    "@ratmath/algebraic": ["@ratmath/algebraic@github:ratmath/algebraic#04a0898", { "peerDependencies": { "@ratmath/core": ">=0.12.0" } }, "ratmath-algebraic-04a0898", "sha512-IaoidFdDm6RTjxOla1cMtw2IiU4pdeVfLVfru0J903pAC+99oAf8MwfBQ1QVlUlmYexsk/e/Ppb2RMKeRY6mFw=="],
+    "@ratmath/algebraic": ["@ratmath/algebraic@0.1.0", "", { "peerDependencies": { "@ratmath/core": ">=0.12.0" } }, "sha512-T32WEEhAbnddSlv75UKeU0HWc2EgmtKphsR+8aRDhkH2t9I6l8VeW+KH5GLoeeDA0jILDJn8/WS9nrr2QjXodQ=="],
 
-    "@ratmath/analytic": ["@ratmath/analytic@github:ratmath/analytic#08d78e7", { "peerDependencies": { "@ratmath/core": ">=0.12.0" } }, "ratmath-analytic-08d78e7", "sha512-4N1QH3GjdkiDsuw+1S4E6CkaQHJsl/wfY/C8rMGSC6ctPDbXKK6g9ECL3pI/7UpNFvFQVUIdNK6p+ejWNN8eXQ=="],
+    "@ratmath/analytic": ["@ratmath/analytic@0.1.0", "", { "peerDependencies": { "@ratmath/core": ">=0.12.0" } }, "sha512-1gXdyncd0LGiasakQn3Q2KYAnHj8y4+7jIOzxAgixRZKQpJZ3KMO4S7f/cDWerp60Im/9C0kAN24aaFMKGVqXg=="],
 
-    "@ratmath/chaos": ["@ratmath/chaos@github:ratmath/chaos#a0dd13b", { "dependencies": { "@ratmath/algebraic": "^0.1.0", "@ratmath/analytic": "^0.1.0", "@ratmath/complex": "^0.3.0" }, "peerDependencies": { "@ratmath/core": ">=0.12.0" } }, "ratmath-chaos-a0dd13b", "sha512-3RNlGpoPNs6WJS5xvVqLDMp9jl24VyrEwSG20c8/Scfq0aZNhC800cicjDG7zmxHi5SEhNVRcM2pX5W3qBTn/A=="],
+    "@ratmath/chaos": ["@ratmath/chaos@0.3.0", "", { "dependencies": { "@ratmath/algebraic": "^0.1.0", "@ratmath/analytic": "^0.1.0", "@ratmath/complex": "^0.3.0" }, "peerDependencies": { "@ratmath/core": ">=0.12.0" } }, "sha512-cM/3iCfP3ezuk8IJETH+IgBdQFmy+BudiAV2BnAojPQik/lRsJnlR9hkgH9AN7fz+GsoFQJWJwove07VFhYpqA=="],
 
-    "@ratmath/complex": ["@ratmath/complex@github:ratmath/complex#180da31", { "dependencies": { "@ratmath/analytic": "^0.1.0" }, "peerDependencies": { "@ratmath/core": ">=0.12.0" } }, "ratmath-complex-180da31", "sha512-FyTdkGejaqeE0yg3nOcc2vlBXRlwar0QjEQvP8/rCM+CeqVS9QxWQXwwYkJvYWNYkr2zh0LaP4+/NFb+swmctg=="],
+    "@ratmath/complex": ["@ratmath/complex@0.3.0", "", { "dependencies": { "@ratmath/analytic": "^0.1.0" }, "peerDependencies": { "@ratmath/core": ">=0.12.0" } }, "sha512-Tr6NR1fJB5nFY8DOrubDpVGhz7MDVYfEsEtYIlO3zvRNL/kNEnIDAoE3VyLeyMiav3vvUrxnu0uLFxCmX5QTcA=="],
 
-    "@ratmath/core": ["@ratmath/core@0.12.0", "", {}, "sha512-OawO/pKtirVhq4/id9UuX+XFz98Ud2UdkJaaW8MTQSg6bHUycd4Wl59ChEDgczqVcVhxyGY/me4F1gnLpaprWw=="],
+    "@ratmath/core": ["@ratmath/core@0.12.1", "", {}, "sha512-DJRosvZvE4w20t2llU6inC9Rsbyxj3l0GEOCr3BFJyqEJU2tAWx6MLU/DEtcTaWFBKoFTw1+5QeoGAAZRlc0Qg=="],
 
-    "@ratmath/discrete": ["@ratmath/discrete@github:ratmath/discrete#94d099a", { "dependencies": { "@ratmath/algebraic": "^0.1.0", "@ratmath/logic": "^0.2.0" }, "peerDependencies": { "@ratmath/core": ">=0.12.0" } }, "ratmath-discrete-94d099a", "sha512-bwQKV4E/9WgcqJbIoc+FjBFYEwWkm38GDeO/Fh/nKm5Pkh4gCQGiRUsu9P4889jM5iRPUdjXBv+f/t7NeR1xzg=="],
+    "@ratmath/discrete": ["@ratmath/discrete@0.3.0", "", { "dependencies": { "@ratmath/algebraic": "^0.1.0", "@ratmath/logic": "^0.2.0" }, "peerDependencies": { "@ratmath/core": ">=0.12.0" } }, "sha512-TgGKCW4XKdH6/hGCfX8dah2dJGLkPyd3jedumzZmYhJMF2aQI/n4sMEV6hV9edxFYad7hP87RtOsadiuS2YXhw=="],
 
-    "@ratmath/finance": ["@ratmath/finance@github:ratmath/finance#4d9d4e8", { "dependencies": { "@ratmath/algebraic": "^0.1.0", "@ratmath/analytic": "^0.1.0", "@ratmath/discrete": "^0.3.0", "@ratmath/stats": "^0.3.0" }, "peerDependencies": { "@ratmath/core": ">=0.12.0" } }, "ratmath-finance-4d9d4e8", "sha512-e6gsMGtLNyWEmJ18ItxZor3mSq5sTPnv2bRDlVG1FP38rDyFaupcxtUd2PbRnjwyt+MJPTI+NF8DI3UtL1lt3A=="],
+    "@ratmath/finance": ["@ratmath/finance@0.2.0", "", { "dependencies": { "@ratmath/algebraic": "^0.1.0", "@ratmath/analytic": "^0.1.0", "@ratmath/discrete": "^0.3.0", "@ratmath/stats": "^0.3.0" }, "peerDependencies": { "@ratmath/core": ">=0.12.0" } }, "sha512-/1TeJB13fOgqkpBpuZ8oHNqM8hIpLF9XNZRzGzq2dc/JGwuCzCbhxnXl1xY4El1gcsVRJUr1cpXVBJMyPDwMqQ=="],
 
-    "@ratmath/geo": ["@ratmath/geo@github:ratmath/geo#f147654", { "dependencies": { "@ratmath/algebraic": "^0.1.0", "@ratmath/analytic": "^0.1.0", "@ratmath/graphics": "^0.1.0", "@ratmath/structures": "^0.5.0" }, "peerDependencies": { "@ratmath/core": ">=0.12.0" } }, "ratmath-geo-f147654", "sha512-g+kqrg784xQ87WoZ6x/AH2nld942AaD3JskRcBEOkb3fE6zpmrZFAV//o877gjFnfbND6oyjd7Zl8oE9BiUwFg=="],
+    "@ratmath/geo": ["@ratmath/geo@0.4.0", "", { "dependencies": { "@ratmath/algebraic": "^0.1.0", "@ratmath/analytic": "^0.1.0", "@ratmath/graphics": "^0.1.0", "@ratmath/structures": "^0.5.0" }, "peerDependencies": { "@ratmath/core": ">=0.12.0" } }, "sha512-QFFATBEJH4H8lLR5PrBQuUITIi8TfBo0IlJKa1o/kA/crLJt0aMlWqRnvxYcTatCNI/iloO3Z1PF1FcVtYq7ug=="],
 
-    "@ratmath/graphics": ["@ratmath/graphics@github:ratmath/graphics#17713ff", { "dependencies": { "@ratmath/algebraic": "^0.1.0", "@ratmath/analytic": "^0.1.0" }, "peerDependencies": { "@ratmath/core": ">=0.12.0" } }, "ratmath-graphics-17713ff", "sha512-+cF5aEGunUdxgS22oWUUTcTrpl5kFMCgPf4XJ612y+4VBld4vbAiOBng+Bs31Rd8xeetxb2X1+WgIJFg0/zrRg=="],
+    "@ratmath/graphics": ["@ratmath/graphics@0.1.0", "", { "dependencies": { "@ratmath/algebraic": "^0.1.0", "@ratmath/analytic": "^0.1.0" }, "peerDependencies": { "@ratmath/core": ">=0.12.0" } }, "sha512-nHKuPPskj48MmhplpbhujHWabM9J1H7BOvEiGQyg//c3UfK7AyGcqWFD6MyhmxSFec1knFZAbRZPRETmQMEFEg=="],
 
-    "@ratmath/linalg": ["@ratmath/linalg@github:ratmath/linalg#77cf842", { "dependencies": { "@ratmath/algebraic": "^0.1.0" }, "peerDependencies": { "@ratmath/core": ">=0.12.0" } }, "ratmath-linalg-77cf842", "sha512-VSM95bZUfOCv6lAE7GmkQRX7DoJWGpa17djIrWCjlwp3u3ltH3B5EyZWFKLVADTxmMCXbMmFq89SAQZ3oCOhwQ=="],
+    "@ratmath/linalg": ["@ratmath/linalg@0.1.0", "", { "dependencies": { "@ratmath/algebraic": "^0.1.0" }, "peerDependencies": { "@ratmath/core": ">=0.12.0" } }, "sha512-Mbr/QA5v6WiuYzD1nvZuL4zUDAyc2UiuO0v6cJ1aRhK2ffD8w+/uhrsz4a8BC+Rw4tjA2rzivNriEJdia8vUlQ=="],
 
-    "@ratmath/logic": ["@ratmath/logic@github:ratmath/logic#29a99e9", { "peerDependencies": { "@ratmath/core": ">=0.12.0" } }, "ratmath-logic-29a99e9", "sha512-NpULg0NA5Zg/sk8Vf0P5pmLbfSD5WYBIm51zNoJ+wH1JV5upQBEon+nK4NUoT1edSOW50gKvZMH86m3mhJHxeg=="],
+    "@ratmath/logic": ["@ratmath/logic@0.2.0", "", { "peerDependencies": { "@ratmath/core": ">=0.12.0" } }, "sha512-7aynr/CyMKXtLV8m+xQLFCsZ4LRgP8II6DLCwACaAvPE+nP6RPBVB4qCuMUlqiIsQnUM9jUxwkb/a+fjDXKAcQ=="],
 
-    "@ratmath/numtheory": ["@ratmath/numtheory@github:ratmath/numtheory#e340cee", { "dependencies": { "@ratmath/algebraic": "^0.1.0" }, "peerDependencies": { "@ratmath/core": ">=0.12.0" } }, "ratmath-numtheory-e340cee", "sha512-pA0D0zPfCpGfGfuFVgU88Jkyu6fOlGvPTMwn1e5zkfFQVWU7K/dD75OurBPbUdmzxIjf2GAHYU+Uz7xBmXWztg=="],
+    "@ratmath/numtheory": ["@ratmath/numtheory@0.3.0", "", { "dependencies": { "@ratmath/algebraic": "^0.1.0" }, "peerDependencies": { "@ratmath/core": ">=0.12.0" } }, "sha512-IPN+vOGt4XwyPPPbt9vJ4xykkQPJlZhBHWrIoTvj2vRLN+2enQko/FCw6r6oDDentp0aPKQjv+6eldgeIDuggQ=="],
 
     "@ratmath/rix": ["@ratmath/rix@github:ratmath/rix#d630803", { "dependencies": { "@codemirror/language": "^6.12.4", "@lezer/common": "^1.5.2", "@lezer/highlight": "^1.2.3", "@lezer/lr": "^1.4.10", "@ratmath/core": "^0.12.0" }, "bin": { "rix": "./bin/rix.js", "rix-to-ir": "./bin/rix-to-ir.js", "rix-language-server": "./bin/rix-language-server.js", "rix-worker": "./bin/rix-worker.js" } }, "ratmath-rix-d630803", "sha512-JAcqCl4mzi88ouKsiR7SaZYvr6OwrX/sCstxfla78lAC/KRj0/BTGpk91+23S2nxxFFfzwjNJRgRaakE63fAGw=="],
 
-    "@ratmath/stats": ["@ratmath/stats@github:ratmath/stats#8f9d83c", { "dependencies": { "@ratmath/analytic": "^0.1.0", "@ratmath/discrete": "^0.3.0" }, "peerDependencies": { "@ratmath/core": ">=0.12.0" } }, "ratmath-stats-8f9d83c", "sha512-MlVQsO3cNbyZ0p6omXF5QobS85ovRiEOk44LaMpX/nQ3z/KzLs1rWNFqEYbz8H3V3LeoI/xCDISK9ikeEFIrAg=="],
+    "@ratmath/stats": ["@ratmath/stats@0.3.0", "", { "dependencies": { "@ratmath/analytic": "^0.1.0", "@ratmath/discrete": "^0.3.0" }, "peerDependencies": { "@ratmath/core": ">=0.12.0" } }, "sha512-R4Tu8MsIJDDhy2Co/v/Q77xIT3hKGDzL3ruMfBvMDdnE515vZGUSGrcYDF91tTezvk1fEaZupB+W9Zlsf287yA=="],
 
-    "@ratmath/structures": ["@ratmath/structures@github:ratmath/structures#0eabfd2", { "dependencies": { "@ratmath/algebraic": "^0.1.0" }, "peerDependencies": { "@ratmath/core": ">=0.12.0" } }, "ratmath-structures-0eabfd2", "sha512-xbpNJD45t+CzcfcnC0xi9cj++JcKcg9ql1ZqPmwYEj6NN5/WPafrTbM7DIEyzohSWILITQdoD1qLdi4kVqR75w=="],
+    "@ratmath/structures": ["@ratmath/structures@0.5.0", "", { "dependencies": { "@ratmath/algebraic": "^0.1.0" }, "peerDependencies": { "@ratmath/core": ">=0.12.0" } }, "sha512-zY0+z2ylj3DaWlB35EZNSn7pVpKedXrmImsfyc63DQUmhtu8z1G9+9lIsRbH7HPrkx7Po2//3wn2tq4P/aq7eQ=="],
 
-    "@ratmath/symbolic": ["@ratmath/symbolic@github:ratmath/symbolic#decb4bf", { "dependencies": { "@ratmath/algebraic": "^0.1.0", "@ratmath/analytic": "^0.1.0", "@ratmath/structures": "^0.5.0" }, "peerDependencies": { "@ratmath/core": ">=0.12.0" } }, "ratmath-symbolic-decb4bf", "sha512-Msd4PbUZffRxGgoaiU2YCXmmBotTCtTA25ron476aGXZAXxQH6wQu7k5Iii8wkVr1WxXO+gXpi2KzdRHGBiZag=="],
+    "@ratmath/symbolic": ["@ratmath/symbolic@0.2.0", "", { "dependencies": { "@ratmath/algebraic": "^0.1.0", "@ratmath/analytic": "^0.1.0", "@ratmath/structures": "^0.5.0" }, "peerDependencies": { "@ratmath/core": ">=0.12.0" } }, "sha512-T/CaaACEzZDXNz0pUr+IcpFcXth7GVZ4Hi7DABjhnGXSeYOB0r82DF8mYA58vy+R7YvRmxk60hwFreEtKaeqOQ=="],
 
     "crelt": ["crelt@1.0.7", "", {}, "sha512-aK6BbWfhf4U/wCcLHKPJl/xa6VkVstRaPywWtMKGwuOLc/wZTyQYuoxgvZnNsBvv7Kg3YTBQYYBCggcviQczuA=="],
 
-    "ratmath": ["ratmath@github:ratmath/shelf#c52ae73", { "dependencies": { "@ratmath/algebraic": "^0.1.0", "@ratmath/analytic": "^0.1.0", "@ratmath/chaos": "^0.3.0", "@ratmath/complex": "^0.3.0", "@ratmath/core": "^0.12.0", "@ratmath/discrete": "^0.3.0", "@ratmath/finance": "^0.2.0", "@ratmath/geo": "^0.4.0", "@ratmath/graphics": "^0.1.0", "@ratmath/linalg": "^0.1.0", "@ratmath/logic": "^0.2.0", "@ratmath/numtheory": "^0.3.0", "@ratmath/stats": "^0.3.0", "@ratmath/structures": "^0.5.0", "@ratmath/symbolic": "^0.2.0" } }, "ratmath-shelf-c52ae73", "sha512-l5QH29wzpoHHreSIeCnu9Tf1ESEohsKfJ5esTssU46A2kyAODK1G3kypeLBmPK7kRbLgkYhaq25815E1aFCR4A=="],
+    "ratmath": ["ratmath@0.12.0", "", { "dependencies": { "@ratmath/algebraic": "^0.1.0", "@ratmath/analytic": "^0.1.0", "@ratmath/chaos": "^0.3.0", "@ratmath/complex": "^0.3.0", "@ratmath/core": "^0.12.0", "@ratmath/discrete": "^0.3.0", "@ratmath/finance": "^0.2.0", "@ratmath/geo": "^0.4.0", "@ratmath/graphics": "^0.1.0", "@ratmath/linalg": "^0.1.0", "@ratmath/logic": "^0.2.0", "@ratmath/numtheory": "^0.3.0", "@ratmath/stats": "^0.3.0", "@ratmath/structures": "^0.5.0", "@ratmath/symbolic": "^0.2.0" } }, "sha512-Wu3+M7tCOGZBltrBmnFpkZ1P+FwtiS2ReWmUuqumQuL8zU7B19Uh0ULhot7/nigmjOXUgmK4CUbzrGyhIDhDSA=="],
 
     "style-mod": ["style-mod@4.1.5", "", {}, "sha512-WQ2llCZa9sZSkJA+aOwpg5DkfbAXFKGh//t3MRTBeruFiSBC+GXUmbBzrw3bXyboCWAbtCW9InDfBsXrRD/rAg=="],
 
