@@ -107,6 +107,17 @@ registerShelf(catalog);                              // known to the catalog; no
 await preloadShelf(shelfLibrariesIn(source));        // fetches only the libraries the source names
 ```
 
+A host that should not fetch even this package until a program asks for it
+imports it on demand and does both steps at once:
+
+```js
+if (/\.shelf\b|ratmath-shelf/.test(source)) {
+    const { prepareShelf } = await import("@ratmath/rix-bridge/browser");
+    await prepareShelf(catalog, source);              // register (once) + preload what the source names
+    // then, the first time: .Plugin.Load("ratmath-shelf")
+}
+```
+
 `shelfLibrariesIn` finds `.shelf.<library>` and `.shelf.Load("...")` in the
 source. Each library is a separate `import()` in `src/loaders.js`, so a
 bundler puts each in its own file. A call into a library that was not
