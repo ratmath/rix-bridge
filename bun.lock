@@ -13,8 +13,11 @@
         "typescript": "5.9",
       },
       "peerDependencies": {
-        "@ratmath/rix": ">=0.1.0",
+        "@ratmath/rix": ">=0.2.0",
       },
+      "optionalPeers": [
+        "@ratmath/rix",
+      ],
     },
   },
   "packages": {

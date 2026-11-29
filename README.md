@@ -68,12 +68,15 @@ rix --ratmath=PATH program.rix     # a local checkout of this repository
 ```
 
 `--ratmath` registers the plugin and loads it, so no `.Plugin.Load` is
-needed. RiX must be on Core 0.12.
+needed. RiX must be 0.2 or later (nested system paths, Core 0.12).
 
-The libraries come from npm through the `ratmath` package (0.12 and later),
-so `bun add @ratmath/rix-bridge` next to your programs is enough once this
-package is published. Until then, clone this repository, run `bun install`,
-and use `--ratmath=PATH`.
+RiX 0.2 depends on this package, so `npm install @ratmath/rix` brings the
+bridge and the libraries (through the `ratmath` package, 0.12 and later) with
+it; nothing loads until a program asks. On its own, `npm install
+@ratmath/rix-bridge` next to your programs works too, and `--ratmath=PATH`
+points at a local checkout.
+
+Publishing: publish this package before the RiX release that depends on it.
 
 ## Use from JavaScript
 
@@ -102,6 +105,17 @@ import { registerShelf, preloadShelf, shelfLibrariesIn } from "@ratmath/rix-brid
 registerShelf(catalog);                              // known to the catalog; nothing loaded
 // before each evaluation:
 await preloadShelf(shelfLibrariesIn(source));        // fetches only the libraries the source names
+```
+
+A host that should not fetch even this package until a program asks for it
+imports it on demand and does both steps at once:
+
+```js
+if (/\.shelf\b|ratmath-shelf/.test(source)) {
+    const { prepareShelf } = await import("@ratmath/rix-bridge/browser");
+    await prepareShelf(catalog, source);              // register (once) + preload what the source names
+    // then, the first time: .Plugin.Load("ratmath-shelf")
+}
 ```
 
 `shelfLibrariesIn` finds `.shelf.<library>` and `.shelf.Load("...")` in the
