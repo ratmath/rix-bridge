@@ -35,7 +35,9 @@ function manifestFor(entry) {
     const [typesPackage, typesFile] = entry.types ?? [`@ratmath/${library}`, "index.d.ts"];
     const file = require.resolve(`${typesPackage}/package.json`).replace(/package\.json$/, typesFile);
     const program = ts.createProgram([file], {
-        noEmit: true, skipLibCheck: true, strict: true,
+        // Parent workspaces can augment globals like Error. Only use
+        // declarations imported by the package and TypeScript's standard libs.
+        noEmit: true, skipLibCheck: true, strict: true, types: [],
         target: ts.ScriptTarget.ESNext, module: ts.ModuleKind.ESNext,
         moduleResolution: ts.ModuleResolutionKind.Bundler,
     });

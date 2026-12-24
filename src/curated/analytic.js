@@ -1,3 +1,4 @@
+import { options as readOptions } from "../host.js";
 import { fn as analyticFn, zeros, extrema, PiecewiseFunction } from "ratmath/analytic";
 import { fromRix, intervalArg, rixString, toRix } from "../convert.js";
 
@@ -5,16 +6,7 @@ const EVAL = "RATMATH_ANALYTIC_CALL";
 const OPTION_NAMES = ["digits", "maxBits", "tolerance", "maxBoxes", "maxMs", "pieces", "maxDepth", "order"];
 
 /** A RiX options map {= digits=10 } as analytic's camelCase options. */
-function options(value) {
-    if (!value || value.type !== "map") return {};
-    const out = {};
-    for (const [key, entry] of value.entries) {
-        const name = OPTION_NAMES.find((n) => n.toLowerCase() === String(key).toLowerCase()) ?? key;
-        const v = fromRix(entry);
-        out[name] = typeof v === "object" && v && "numerator" in v && v.denominator === 1n ? Number(v.numerator) : v;
-    }
-    return out;
-}
+const options = (value) => readOptions(value, OPTION_NAMES);
 
 /** The JS analytic function behind a handle made by .shelf.analytic.Fn. */
 function handleOf(value, who) {

@@ -5,6 +5,19 @@
 
 import { fromRix, rixString } from "./convert.js";
 
+/** Do not drop a denominator or integer precision when adapting arguments. */
+export function whole(value, who) {
+    const q = fromRix(value);
+    if (typeof q?.numerator !== "bigint" || q.denominator !== 1n) throw new Error(`${who} expects a whole number`);
+    return q.numerator;
+}
+
+export function safeNumber(n, who) {
+    const x = Number(n);
+    if (!Number.isSafeInteger(x)) throw new RangeError(`${who} needs a safe integer`);
+    return x;
+}
+
 /** A RiX map {= digits=10 } as a library's camelCase options, whole numbers as JS numbers. */
 export function options(value, names = []) {
     if (!value || value.type !== "map") return {};
@@ -12,7 +25,7 @@ export function options(value, names = []) {
     for (const [key, entry] of value.entries) {
         const name = names.find((n) => n.toLowerCase() === String(key).toLowerCase()) ?? key;
         const v = fromRix(entry);
-        out[name] = v && typeof v === "object" && "numerator" in v && v.denominator === 1n ? Number(v.numerator) : v;
+        out[name] = v && typeof v === "object" && "numerator" in v && v.denominator === 1n ? safeNumber(v.numerator, name) : v;
     }
     return out;
 }

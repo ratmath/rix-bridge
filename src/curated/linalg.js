@@ -1,3 +1,4 @@
+import { whole } from "../host.js";
 import * as L from "ratmath/linalg";
 import { fromRix, toRix } from "../convert.js";
 import { algebraicToRix } from "../algebraic-value.js";
@@ -44,7 +45,7 @@ export const HELPERS = new Map([
     ["Inverse", ([a]) => matrixToRix(exactOf(L.inverse(matrixArg(a, ".shelf.linalg.Inverse"))))],
     ["Nullspace", ([a]) => ({ type: "sequence", values: exactOf(L.nullspace(matrixArg(a, ".shelf.linalg.Nullspace"))).map((v) => matrixToRix(v, { column: true })) })],
     ["Multiply", ([a, b]) => matrixToRix(exactOf(L.multiply(matrixArg(a, ".shelf.linalg.Multiply"), matrixArg(b, ".shelf.linalg.Multiply"))))],
-    ["Power", ([a, k]) => matrixToRix(exactOf(L.power(matrixArg(a, ".shelf.linalg.Power"), Number(fromRix(k).numerator))))],
+    ["Power", ([a, k]) => matrixToRix(exactOf(L.power(matrixArg(a, ".shelf.linalg.Power"), whole(k, ".shelf.linalg.Power"))))],
     ["Charpoly", ([a]) => toRix(exactOf(L.charpoly(matrixArg(a, ".shelf.linalg.Charpoly"))))],
     ["Eigenvalues", ([a]) => {
         const { real = [], complex = [] } = exactOf(L.eigenvalues(matrixArg(a, ".shelf.linalg.Eigenvalues")));

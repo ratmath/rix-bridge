@@ -3,13 +3,13 @@ import * as A from "ratmath/algebraic";
 import { continuedFraction, convergents, fromContinuedFraction } from "ratmath/numtheory";
 import { exact, fromRix, rixString, toRix } from "../convert.js";
 import { algebraicFromRix, algebraicToRix, coefficientsFromRix } from "../algebraic-value.js";
-import { options } from "../host.js";
+import { options, whole, safeNumber } from "../host.js";
 
 const num = (value, who) => algebraicFromRix(value, who);
-const whole = (value, who) => {
-    const q = fromRix(value);
-    if (!q || q.denominator !== 1n) throw new Error(`${who} expects a whole number`);
-    return q.numerator;
+const fractionTerms = (terms) => {
+    const values = fromRix(terms);
+    if (!Array.isArray(values)) throw new Error("continued fraction terms must be a sequence");
+    return values.map((v) => whole(v, "each continued fraction term"));
 };
 const ratioPair = (value, who) => {
     const q = fromRix(value);
@@ -26,12 +26,12 @@ const toRixRecord = (fields) => ({ type: "map", entries: new Map(Object.entries(
 
 export const HELPERS = new Map([
     ["Sqrt", ([x]) => algebraicToRix(A.sqrt(num(x, ".shelf.algebraic.Sqrt")))],
-    ["Root", ([x, n]) => algebraicToRix(A.nthRoot(num(x, ".shelf.algebraic.Root"), Number(whole(n, ".shelf.algebraic.Root"))))],
+    ["Root", ([x, n]) => algebraicToRix(A.nthRoot(num(x, ".shelf.algebraic.Root"), safeNumber(whole(n, ".shelf.algebraic.Root"), "root degree")))],
     ["Add", binary(A.add, ".shelf.algebraic.Add")],
     ["Sub", binary(A.sub, ".shelf.algebraic.Sub")],
     ["Mul", binary(A.mul, ".shelf.algebraic.Mul")],
     ["Div", binary(A.div, ".shelf.algebraic.Div")],
-    ["Pow", ([x, k]) => algebraicToRix(A.pow(num(x, ".shelf.algebraic.Pow"), Number(whole(k, ".shelf.algebraic.Pow"))))],
+    ["Pow", ([x, k]) => algebraicToRix(A.pow(num(x, ".shelf.algebraic.Pow"), whole(k, ".shelf.algebraic.Pow")))],
     ["Compare", ([a, b]) => exact(A.compare(num(a, ".shelf.algebraic.Compare"), num(b, ".shelf.algebraic.Compare")))],
     ["Format", ([x]) => rixString(A.format(num(x, ".shelf.algebraic.Format")))],
     ["Roots", ([p, o]) => rootRecords(A.roots(coefficientsFromRix(p, ".shelf.algebraic.Roots"), { complex: Boolean(options(o).complex) }))],
@@ -56,11 +56,11 @@ export const HELPERS = new Map([
     ["CosPi", ([r]) => algebraicToRix(A.cosPi(ratioPair(r, ".shelf.algebraic.CosPi")))],
     ["SinPi", ([r]) => algebraicToRix(A.sinPi(ratioPair(r, ".shelf.algebraic.SinPi")))],
     ["TanPi", ([r]) => algebraicToRix(A.tanPi(ratioPair(r, ".shelf.algebraic.TanPi")))],
-    ["ContinuedFraction", ([x, n]) => toRix(continuedFraction(num(x, ".shelf.algebraic.ContinuedFraction"), n ? Number(whole(n, ".shelf.algebraic.ContinuedFraction")) : 20))],
-    ["Convergents", ([terms]) => toRix(convergents(fromRix(terms).map((t) => t.numerator)))],
+    ["ContinuedFraction", ([x, n]) => toRix(continuedFraction(num(x, ".shelf.algebraic.ContinuedFraction"), n ? safeNumber(whole(n, ".shelf.algebraic.ContinuedFraction"), "term count") : 20))],
+    ["Convergents", ([terms]) => toRix(convergents(fractionTerms(terms)))],
     ["FromContinuedFraction", ([terms, period]) => algebraicToRix(fromContinuedFraction(
-        fromRix(terms).map((t) => t.numerator),
-        period ? fromRix(period).map((t) => t.numerator) : null,
+        fractionTerms(terms),
+        period ? fractionTerms(period) : null,
     ))],
     ["FactorInteger", ([n]) => toRix(A.factorInteger(whole(n, ".shelf.algebraic.FactorInteger")))],
     ["Totient", ([n]) => toRix(A.totient(whole(n, ".shelf.algebraic.Totient")))],

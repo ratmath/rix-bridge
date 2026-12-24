@@ -166,7 +166,7 @@ export class LibraryBridge {
 
     fraction(q, shape) {
         if (!shape || shape.x || shape.q) return q;
-        if (shape.n) return Number(q.numerator) / Number(q.denominator);
+        if (shape.n) return q.toNumber();
         if (shape.s) return `${q.numerator}/${q.denominator}`;
         if (shape.b) throw new Error(`${q.numerator}/${q.denominator} is not a whole number`);
         return q;

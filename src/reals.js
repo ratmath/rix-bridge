@@ -9,7 +9,7 @@
  *
  *   RiX to a library   where the library takes an interval, the real is
  *                      refined and its certified enclosure is passed; where it
- *                      takes a double, the centre of a narrow enclosure.
+ *                      takes a double, a double agreed on by both endpoints.
  *                      Where it needs an exact rational the real is refused,
  *                      because no rational is the real.
  *   library to RiX     a library number that can be refined without limit (an
@@ -48,8 +48,10 @@ export function capabilitiesOf(value) {
     }
 }
 
-function refine(value, width) {
-    const result = call(value, "REFINE", [map([["width", width]])]);
+function refine(value, width, maxCalls) {
+    const fields = [["width", width]];
+    if (maxCalls !== undefined) fields.push(["maxcalls", int(maxCalls)], ["maxiterations", int(maxCalls)], ["trace", null]);
+    const result = call(value, "REFINE", [map(fields)]);
     if (result instanceof Promise) {
         result.catch(() => {});
         throw new Error("this real refines asynchronously, and library calls are not asynchronous");
@@ -61,7 +63,6 @@ function refine(value, width) {
     return interval;
 }
 
-const width = (i) => i.high.subtract(i.low);
 
 /**
  * A certified enclosure of a RiX real, narrower than 2^-bits when the real can
@@ -74,31 +75,28 @@ export function enclosureOf(value, capabilities, bits = DEFAULT_BITS) {
     return refine(value, new Rational(1n, 1n << BigInt(bits)));
 }
 
-/** A RiX real as the nearest double the bridge can certify: the centre of a narrow enclosure. */
+/** Stop only when the entire enclosure rounds to one binary64 value.
+ * A zero crossing or an exact midpoint can need extra work. Fail closed
+ * when the provider cannot resolve that ambiguity in a finite budget.
+ */
 export function doubleOf(value, capabilities) {
     if (entry(capabilities, "denotation")?.value !== "singleton") {
         throw new Error("a set of reals was given where one number is needed");
     }
-    let interval = enclosureOf(value, capabilities);
-    // A small real needs a narrower enclosure for its double to be right to the last bits.
-    const magnitude = interval.low.abs().lessThan(interval.high.abs()) ? interval.low.abs() : interval.high.abs();
-    const straddles = interval.low.numerator <= 0n && interval.high.numerator >= 0n;
-    if (!straddles && yes(entry(capabilities, "arbitraryrefinement")) && width(interval).multiply(new Rational(1n << 60n, 1n)).greaterThan(magnitude)) {
-        interval = refine(value, magnitude.divide(new Rational(1n << 62n, 1n)));
+    if (!yes(entry(capabilities, "certified"))) throw new Error("a real without certified containment cannot be rounded");
+    for (const bits of [64, 128, 256, 512, 1024, 1152]) {
+        const interval = refine(value, new Rational(1n, 1n << BigInt(bits)), bits + 4);
+        const lo = rationalToDouble(interval.low);
+        const hi = rationalToDouble(interval.high);
+        if (Object.is(lo, hi)) return lo;
+        if (lo === 0 && hi === 0) return 0;
+        if (!yes(entry(capabilities, "arbitraryrefinement"))) break;
     }
-    const centre = interval.low.add(interval.high).divide(new Rational(2n, 1n));
-    return rationalToDouble(centre);
+    throw new RangeError("could not certify a unique binary64 rounding within the refinement budget");
 }
 
-/** A rational as a double, without overflow in the numerator or denominator. */
 export function rationalToDouble(q) {
-    const n = q.numerator < 0n ? -q.numerator : q.numerator;
-    const d = q.denominator;
-    if (n === 0n) return 0;
-    const shift = BigInt(d.toString(2).length - n.toString(2).length + 64);
-    const scaled = shift >= 0n ? (n << shift) / d : n / (d << -shift);
-    const value = Number(scaled) * 2 ** -Number(shift);
-    return q.numerator < 0n ? -value : value;
+    return q.toNumber();
 }
 
 /** The number of bits b with 2^-b no wider than a requested width. */
